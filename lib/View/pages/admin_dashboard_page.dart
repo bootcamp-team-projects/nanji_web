@@ -53,6 +53,25 @@ class _AdminDashboardView extends StatelessWidget {
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
+                                    Wrap(
+                                      alignment: WrapAlignment.spaceBetween,
+                                      spacing: 16,
+                                      runSpacing: 10,
+                                      crossAxisAlignment: WrapCrossAlignment.center,
+                                      children: [
+                                        Text(
+                                          vm.lastLoadedAt == null ? '조회 시각 확인 중' :
+                                            '최근 조회: ${MaterialLocalizations.of(context).formatTimeOfDay(TimeOfDay.fromDateTime(vm.lastLoadedAt!), alwaysUse24HourFormat: true)}',
+                                          style: Theme.of(context).textTheme.bodyMedium,
+                                        ),
+                                        OutlinedButton.icon(
+                                          onPressed: vm.isLoading ? null : vm.load,
+                                          icon: const Icon(Icons.refresh),
+                                          label: const Text('새로고침'),
+                                        ),
+                                      ],
+                                    ),
+                                    const SizedBox(height: 16),
                                     _TopStatsGrid(metrics: vm.metrics),
                                     const SizedBox(height: 24),
                                     WideCard(
@@ -90,7 +109,9 @@ class _AdminDashboardView extends StatelessWidget {
                                             ],
                                           ),
                                           const SizedBox(height: 10),
-                                          ClipRRect(
+                                          if (!vm.hasRealtimeData)
+                                            const Text('현재 실시간 주차 정보가 확인되지 않습니다. 빈자리 또는 만차로 해석하지 마세요.')
+                                          else ClipRRect(
                                             borderRadius:
                                                 BorderRadius.circular(999),
                                             child: LinearProgressIndicator(

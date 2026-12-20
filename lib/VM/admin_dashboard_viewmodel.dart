@@ -22,6 +22,8 @@ class AdminDashboardViewModel extends ChangeNotifier {
   String _parkingTitle = '난지 메인 주차장 현황';
   String _realtimeStatus = '정보 준비 중';
   double _realtimeOccupancy = 0;
+  bool _hasRealtimeData = false;
+  DateTime? _lastLoadedAt;
 
   bool get isLoading => _isLoading;
   String? get errorMessage => _errorMessage;
@@ -36,6 +38,8 @@ class AdminDashboardViewModel extends ChangeNotifier {
   String get parkingTitle => _parkingTitle;
   String get realtimeStatus => _realtimeStatus;
   double get realtimeOccupancy => _realtimeOccupancy;
+  bool get hasRealtimeData => _hasRealtimeData;
+  DateTime? get lastLoadedAt => _lastLoadedAt;
 
   Future<void> load() async {
     _isLoading = true;
@@ -46,6 +50,7 @@ class AdminDashboardViewModel extends ChangeNotifier {
       final overview = await _api.fetchDashboardOverview();
 
       final parking = overview.parkingOverview;
+      _hasRealtimeData = parking.hasRealtimeData;
       _parkingTitle = parking.parkingLotName.replaceAll(' 메인', '');
       _realtimeStatus = _localizedCongestion(parking.congestionLevel, parking.hasRealtimeData);
       _realtimeOccupancy = parking.totalSpaces > 0
@@ -54,9 +59,9 @@ class AdminDashboardViewModel extends ChangeNotifier {
 
       _parkingSummary = [
         ParkingSummaryItem(label: '총 주차면', value: '${parking.totalSpaces}', unit: '대'),
-        ParkingSummaryItem(label: '남은 자리', value: '${parking.availableSpaces}', unit: '대'),
-        ParkingSummaryItem(label: '현재 주차', value: '${parking.occupiedSpaces}', unit: '대'),
-        ParkingSummaryItem(label: '사용률', value: '${parking.occupancyRate.round()}', unit: '%'),
+        ParkingSummaryItem(label: '남은 자리', value: _hasRealtimeData ? '${parking.availableSpaces}' : '—', unit: '대'),
+        ParkingSummaryItem(label: '현재 주차', value: _hasRealtimeData ? '${parking.occupiedSpaces}' : '—', unit: '대'),
+        ParkingSummaryItem(label: '사용률', value: _hasRealtimeData ? '${parking.occupancyRate.round()}' : '—', unit: '%'),
       ];
 
       _metrics = overview.metrics
@@ -104,7 +109,9 @@ class AdminDashboardViewModel extends ChangeNotifier {
             ),
           )
           .toList();
+      _lastLoadedAt = DateTime.now();
     } catch (error) {
+      _hasRealtimeData = false;
       _errorMessage = error.toString();
       _metrics = const [];
       _parkingSummary = const [];

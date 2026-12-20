@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 import '../../Model/admin_models.dart';
 import '../../VM/parking_analysis_viewmodel.dart';
 import '../widgets/admin_widgets.dart';
+import '../widgets/parking_lookup_panel.dart';
 
 class ParkingAnalysisPage extends StatelessWidget {
   const ParkingAnalysisPage({super.key});
@@ -88,6 +89,25 @@ class _ParkingAnalysisView extends StatelessWidget {
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
+                                    WideCard(
+                                      title: '주차장 현황 검색',
+                                      child: Column(
+                                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                                        children: [
+                                          Align(
+                                            alignment: Alignment.centerRight,
+                                            child: OutlinedButton.icon(
+                                              onPressed: vm.load,
+                                              icon: const Icon(Icons.refresh),
+                                              label: const Text('정보 다시 조회'),
+                                            ),
+                                          ),
+                                          const SizedBox(height: 12),
+                                          ParkingLookupPanel(rows: vm.lotRows),
+                                        ],
+                                      ),
+                                    ),
+                                    const SizedBox(height: 24),
                                     Wrap(
                                       spacing: 16,
                                       runSpacing: 16,
