@@ -96,7 +96,7 @@ class DashboardScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: const Color(0xFFF3F4F6),
       appBar: AppBar(
-        title: const Text('난지 주차장 서비스 운영 대시보드'),
+        title: const Text('난지 주차장 서비스 운영 대시보드 (데모)'),
         backgroundColor: Colors.white,
         elevation: 1,
         foregroundColor: Colors.black87,
@@ -173,7 +173,7 @@ class DashboardScreen extends StatelessWidget {
         ),
         const SizedBox(height: 8),
         Text(
-          '사용자 이용 분석 및 서비스 모니터링을 한눈에 확인하세요.',
+          '아래 이용 지표와 예측은 설명용 샘플입니다. 실시간 주차 정보가 아닙니다.',
           style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                 color: Colors.grey[700],
                 height: 1.5,

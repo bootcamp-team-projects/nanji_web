@@ -1,0 +1,3 @@
+# Nanji PARK web preview
+
+Responsive visitor-facing exploration prototype, inspired by place search and saved places. Open `preview/index.html` in a browser (or serve this repository with a static server). Search, saved places, local CSV import, data quality labels. The included archived record is from nanji_work/Data/processed/nanji_realtime.csv (2026-04-08, not live); its integration flag is inactive, so unknown availability is not zero. CSV fields PKLT_NM, TPKCT, NOW_PRK_VHCL_CNT, PRK_STTS_YN; only explicit linked numeric records are displayed as historical availability. External map, live API and prediction require a server, approved API key and observed time series. Existing Flutter sample analytics are marked as demo; Flutter SDK testing remains pending.
