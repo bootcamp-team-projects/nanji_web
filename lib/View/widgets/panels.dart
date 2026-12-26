@@ -19,10 +19,15 @@ class Panel extends StatelessWidget {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(22),
-      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16), border: Border.all(color: line)),
+      decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: line)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         if (title != null) Text(title!, style: text.titleLarge),
-        if (note != null) Padding(padding: const EdgeInsets.only(top: 3), child: Text(note!, style: text.bodySmall)),
+        if (note != null)
+          Padding(
+              padding: const EdgeInsets.only(top: 3), child: Text(note!, style: text.bodySmall)),
         if (title != null) const SizedBox(height: 18),
         child,
       ]),
@@ -43,7 +48,10 @@ class Columns extends StatelessWidget {
         const gap = 16.0;
         if (box.maxWidth < minWidth * children.length + gap * (children.length - 1)) {
           return Column(children: [
-            for (var i = 0; i < children.length; i++) ...[if (i > 0) const SizedBox(height: gap), children[i]],
+            for (var i = 0; i < children.length; i++) ...[
+              if (i > 0) const SizedBox(height: gap),
+              children[i]
+            ],
           ]);
         }
         return IntrinsicHeight(
@@ -75,7 +83,13 @@ class StatStrip extends StatelessWidget {
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text(label, style: Theme.of(context).textTheme.bodySmall),
                   const SizedBox(height: 2),
-                  Text(value, style: TextStyle(fontSize: value.length > 8 ? 19 : 26, height: 1.35, fontWeight: FontWeight.w800, color: ink, letterSpacing: -.6)),
+                  Text(value,
+                      style: TextStyle(
+                          fontSize: value.length > 8 ? 19 : 26,
+                          height: 1.35,
+                          fontWeight: FontWeight.w800,
+                          color: ink,
+                          letterSpacing: -.6)),
                 ]),
               ),
           ]);
@@ -92,8 +106,10 @@ class Tag extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
-        decoration: BoxDecoration(color: color.withValues(alpha: .1), borderRadius: BorderRadius.circular(7)),
-        child: Text(label, style: TextStyle(color: color, fontSize: 13, fontWeight: FontWeight.w800)),
+        decoration: BoxDecoration(
+            color: color.withValues(alpha: .1), borderRadius: BorderRadius.circular(7)),
+        child:
+            Text(label, style: TextStyle(color: color, fontSize: 13, fontWeight: FontWeight.w800)),
       );
 }
 
@@ -108,11 +124,13 @@ class Notice extends StatelessWidget {
         width: double.infinity,
         constraints: const BoxConstraints(minHeight: 46),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-        decoration: BoxDecoration(color: const Color(0xfffff6e3), borderRadius: BorderRadius.circular(12)),
+        decoration:
+            BoxDecoration(color: const Color(0xfffff6e3), borderRadius: BorderRadius.circular(12)),
         child: Row(children: [
           const Icon(Icons.info_outline, size: 18, color: Color(0xff7a4b00)),
           const SizedBox(width: 9),
-          Expanded(child: Text(text, style: const TextStyle(fontSize: 13.5, color: Color(0xff5c3900)))),
+          Expanded(
+              child: Text(text, style: const TextStyle(fontSize: 13.5, color: Color(0xff5c3900)))),
           if (action != null) action!,
         ]),
       );
@@ -140,10 +158,14 @@ class OverviewPage<T> extends StatelessWidget {
                 constraints: const BoxConstraints(maxWidth: 1240),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                   if (vm.isStale) ...[
-                    Notice('새 자료를 받지 못해 이전 자료를 보여 드려요. ${vm.errorMessage}', action: TextButton(onPressed: vm.load, child: const Text('다시 시도'))),
+                    Notice('새 자료를 받지 못해 이전 자료를 보여 드려요. ${vm.errorMessage}',
+                        action: TextButton(onPressed: vm.load, child: const Text('다시 시도'))),
                     const SizedBox(height: 16),
                   ],
-                  for (var i = 0; i < children.length; i++) ...[if (i > 0) const SizedBox(height: 16), children[i]],
+                  for (var i = 0; i < children.length; i++) ...[
+                    if (i > 0) const SizedBox(height: 16),
+                    children[i]
+                  ],
                 ]),
               ),
             ),
@@ -167,7 +189,8 @@ class _LoadError extends StatelessWidget {
             const SizedBox(height: 12),
             Text('자료를 불러오지 못했어요', style: Theme.of(context).textTheme.titleLarge),
             const SizedBox(height: 4),
-            Text(message, textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodySmall),
+            Text(message,
+                textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodySmall),
             const SizedBox(height: 18),
             FilledButton(onPressed: onRetry, child: const Text('다시 시도')),
           ]),

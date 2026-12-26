@@ -23,7 +23,8 @@ class _AdminLoginPageState extends State<AdminLoginPage> {
     super.dispose();
   }
 
-  void _submit() => context.read<AdminAuthViewModel>().signIn(adminId: _id.text, password: _password.text);
+  void _submit() =>
+      context.read<AdminAuthViewModel>().signIn(adminId: _id.text, password: _password.text);
 
   @override
   Widget build(BuildContext context) {
@@ -36,10 +37,15 @@ class _AdminLoginPageState extends State<AdminLoginPage> {
           child: Container(
             constraints: const BoxConstraints(maxWidth: 420),
             padding: const EdgeInsets.all(28),
-            decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(18), border: Border.all(color: line)),
+            decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(18),
+                border: Border.all(color: line)),
             child: AutofillGroup(
               child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                const Align(alignment: Alignment.centerLeft, child: Icon(Icons.local_parking_rounded, color: brand, size: 34)),
+                const Align(
+                    alignment: Alignment.centerLeft,
+                    child: Icon(Icons.local_parking_rounded, color: brand, size: 34)),
                 const SizedBox(height: 14),
                 Text('자리난지 관리자', style: text.headlineSmall),
                 const SizedBox(height: 4),
@@ -49,7 +55,8 @@ class _AdminLoginPageState extends State<AdminLoginPage> {
                   controller: _id,
                   autofillHints: const [AutofillHints.username],
                   textInputAction: TextInputAction.next,
-                  decoration: const InputDecoration(labelText: '관리자 ID', border: OutlineInputBorder()),
+                  decoration:
+                      const InputDecoration(labelText: '관리자 ID', border: OutlineInputBorder()),
                 ),
                 const SizedBox(height: 14),
                 TextField(
@@ -60,10 +67,18 @@ class _AdminLoginPageState extends State<AdminLoginPage> {
                   decoration: InputDecoration(
                     labelText: '비밀번호',
                     border: const OutlineInputBorder(),
-                    suffixIcon: IconButton(tooltip: _hidden ? '비밀번호 보기' : '비밀번호 숨기기', onPressed: () => setState(() => _hidden = !_hidden), icon: Icon(_hidden ? Icons.visibility_outlined : Icons.visibility_off_outlined)),
+                    suffixIcon: IconButton(
+                        tooltip: _hidden ? '비밀번호 보기' : '비밀번호 숨기기',
+                        onPressed: () => setState(() => _hidden = !_hidden),
+                        icon: Icon(
+                            _hidden ? Icons.visibility_outlined : Icons.visibility_off_outlined)),
                   ),
                 ),
-                if (vm.errorMessage != null) Padding(padding: const EdgeInsets.only(top: 12), child: Text(vm.errorMessage!, style: const TextStyle(color: levelFull, fontWeight: FontWeight.w600))),
+                if (vm.errorMessage != null)
+                  Padding(
+                      padding: const EdgeInsets.only(top: 12),
+                      child: Text(vm.errorMessage!,
+                          style: const TextStyle(color: levelFull, fontWeight: FontWeight.w600))),
                 const SizedBox(height: 20),
                 FilledButton(
                   style: FilledButton.styleFrom(minimumSize: const Size(0, 50)),
@@ -71,7 +86,10 @@ class _AdminLoginPageState extends State<AdminLoginPage> {
                   child: Text(vm.isSubmitting ? '확인 중' : '로그인'),
                 ),
                 const SizedBox(height: 10),
-                OutlinedButton(style: OutlinedButton.styleFrom(minimumSize: const Size(0, 50)), onPressed: vm.isSubmitting ? null : vm.enterDemo, child: const Text('예시 데이터로 둘러보기')),
+                OutlinedButton(
+                    style: OutlinedButton.styleFrom(minimumSize: const Size(0, 50)),
+                    onPressed: vm.isSubmitting ? null : vm.enterDemo,
+                    child: const Text('예시 데이터로 둘러보기')),
               ]),
             ),
           ),

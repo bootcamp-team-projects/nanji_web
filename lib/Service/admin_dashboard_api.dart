@@ -362,19 +362,23 @@ class AdminParkingAnalysisOverviewData {
           .map((item) => AdminParkingAnalysisLotRowData.fromJson(item as Map<String, dynamic>))
           .toList(),
       selectionData: (json['selection_data'] as List<dynamic>? ?? [])
-          .map((item) => AdminParkingAnalysisDistributionData.fromJson(item as Map<String, dynamic>))
+          .map(
+              (item) => AdminParkingAnalysisDistributionData.fromJson(item as Map<String, dynamic>))
           .toList(),
       mapUsageData: (json['map_usage_data'] as List<dynamic>? ?? [])
-          .map((item) => AdminParkingAnalysisDistributionData.fromJson(item as Map<String, dynamic>))
+          .map(
+              (item) => AdminParkingAnalysisDistributionData.fromJson(item as Map<String, dynamic>))
           .toList(),
       avgDurationData: (json['avg_duration_data'] as List<dynamic>? ?? [])
-          .map((item) => AdminParkingAnalysisDistributionData.fromJson(item as Map<String, dynamic>))
+          .map(
+              (item) => AdminParkingAnalysisDistributionData.fromJson(item as Map<String, dynamic>))
           .toList(),
       weeklyParkingData: (json['weekly_parking_data'] as List<dynamic>? ?? [])
           .map((item) => AdminParkingAnalysisWeeklyTrendData.fromJson(item as Map<String, dynamic>))
           .toList(),
       favoriteRanking: (json['favorite_ranking'] as List<dynamic>? ?? [])
-          .map((item) => AdminParkingAnalysisFavoriteRankData.fromJson(item as Map<String, dynamic>))
+          .map(
+              (item) => AdminParkingAnalysisFavoriteRankData.fromJson(item as Map<String, dynamic>))
           .toList(),
     );
   }
@@ -434,7 +438,8 @@ class AdminPredictionAnalysisWeeklyTrendData {
 }
 
 class AdminPredictionAnalysisAccuracyData {
-  AdminPredictionAnalysisAccuracyData({required this.label, required this.accuracy, required this.usage});
+  AdminPredictionAnalysisAccuracyData(
+      {required this.label, required this.accuracy, required this.usage});
 
   final String label;
   final int accuracy;
@@ -450,7 +455,8 @@ class AdminPredictionAnalysisAccuracyData {
 }
 
 class AdminPredictionAnalysisPostActionData {
-  AdminPredictionAnalysisPostActionData({required this.label, required this.count, required this.rate});
+  AdminPredictionAnalysisPostActionData(
+      {required this.label, required this.count, required this.rate});
 
   final String label;
   final int count;
@@ -466,7 +472,8 @@ class AdminPredictionAnalysisPostActionData {
 }
 
 class AdminPredictionAnalysisCongestionData {
-  AdminPredictionAnalysisCongestionData({required this.label, required this.prediction, required this.noPrediction});
+  AdminPredictionAnalysisCongestionData(
+      {required this.label, required this.prediction, required this.noPrediction});
 
   final String label;
   final int prediction;
@@ -519,25 +526,31 @@ class AdminPredictionAnalysisOverviewData {
           .map((item) => AdminPredictionAnalysisMetricData.fromJson(item as Map<String, dynamic>))
           .toList(),
       predictionByHour: (json['prediction_by_hour'] as List<dynamic>? ?? [])
-          .map((item) => AdminPredictionAnalysisDistributionData.fromJson(item as Map<String, dynamic>))
+          .map((item) =>
+              AdminPredictionAnalysisDistributionData.fromJson(item as Map<String, dynamic>))
           .toList(),
       departureTiming: (json['departure_timing'] as List<dynamic>? ?? [])
-          .map((item) => AdminPredictionAnalysisDistributionData.fromJson(item as Map<String, dynamic>))
+          .map((item) =>
+              AdminPredictionAnalysisDistributionData.fromJson(item as Map<String, dynamic>))
           .toList(),
       hourlyPattern: (json['hourly_pattern'] as List<dynamic>? ?? [])
-          .map((item) => AdminPredictionAnalysisWeeklyTrendData.fromJson(item as Map<String, dynamic>))
+          .map((item) =>
+              AdminPredictionAnalysisWeeklyTrendData.fromJson(item as Map<String, dynamic>))
           .toList(),
       weeklyPrediction: (json['weekly_prediction'] as List<dynamic>? ?? [])
-          .map((item) => AdminPredictionAnalysisWeeklyTrendData.fromJson(item as Map<String, dynamic>))
+          .map((item) =>
+              AdminPredictionAnalysisWeeklyTrendData.fromJson(item as Map<String, dynamic>))
           .toList(),
       accuracyTrend: (json['accuracy_trend'] as List<dynamic>? ?? [])
           .map((item) => AdminPredictionAnalysisAccuracyData.fromJson(item as Map<String, dynamic>))
           .toList(),
       postActions: (json['post_actions'] as List<dynamic>? ?? [])
-          .map((item) => AdminPredictionAnalysisPostActionData.fromJson(item as Map<String, dynamic>))
+          .map((item) =>
+              AdminPredictionAnalysisPostActionData.fromJson(item as Map<String, dynamic>))
           .toList(),
       congestionPrediction: (json['congestion_prediction'] as List<dynamic>? ?? [])
-          .map((item) => AdminPredictionAnalysisCongestionData.fromJson(item as Map<String, dynamic>))
+          .map((item) =>
+              AdminPredictionAnalysisCongestionData.fromJson(item as Map<String, dynamic>))
           .toList(),
       predictionInsight: json['prediction_insight'] as String? ?? '',
       departureInsight: json['departure_insight'] as String? ?? '',
@@ -605,7 +618,6 @@ class AdminActivityInsightData {
   }
 }
 
-
 class AdminUserBehaviorMetricData {
   AdminUserBehaviorMetricData({required this.key, required this.label, required this.value});
 
@@ -659,7 +671,8 @@ class AdminUserBehaviorDistributionData {
 }
 
 class AdminUserBehaviorWeeklyTrendData {
-  AdminUserBehaviorWeeklyTrendData({required this.label, required this.primary, required this.secondary});
+  AdminUserBehaviorWeeklyTrendData(
+      {required this.label, required this.primary, required this.secondary});
 
   final String label;
   final int primary;
@@ -764,7 +777,8 @@ class AdminUserBehaviorOverviewData {
           .map((item) => AdminUserBehaviorDistributionData.fromJson(item as Map<String, dynamic>))
           .toList(),
       notificationStats: (json['notification_stats'] as List<dynamic>? ?? [])
-          .map((item) => AdminUserBehaviorNotificationStatData.fromJson(item as Map<String, dynamic>))
+          .map((item) =>
+              AdminUserBehaviorNotificationStatData.fromJson(item as Map<String, dynamic>))
           .toList(),
       dropOff: (json['drop_off'] as List<dynamic>? ?? [])
           .map((item) => AdminUserBehaviorDropOffData.fromJson(item as Map<String, dynamic>))
@@ -818,11 +832,11 @@ class ApiException implements Exception {
 }
 
 class AdminDashboardApi {
-  AdminDashboardApi({http.Client? client, this.demo = false})
-      : _client = client ?? http.Client();
+  AdminDashboardApi({http.Client? client, this.demo = false}) : _client = client ?? http.Client();
 
   /// 배포할 때 `--dart-define=API_BASE_URL=https://...` 로 바꿉니다.
-  static const baseUrl = String.fromEnvironment('API_BASE_URL', defaultValue: 'http://127.0.0.1:8000');
+  static const baseUrl =
+      String.fromEnvironment('API_BASE_URL', defaultValue: 'http://127.0.0.1:8000');
   static const _timeout = Duration(seconds: 12);
 
   final http.Client _client;

@@ -22,12 +22,17 @@ http.Response file(http.Request request) {
   if (request.method == 'POST') {
     return http.Response.bytes(utf8.encode(jsonEncode({'admin_name': '관리자'})), 200);
   }
-  return http.Response.bytes(File('assets/demo/${parts[parts.length - 2]}.json').readAsBytesSync(), 200);
+  return http.Response.bytes(
+      File('assets/demo/${parts[parts.length - 2]}.json').readAsBytesSync(), 200);
 }
 
 Widget app(AdminAuthViewModel auth) => ChangeNotifierProvider.value(
       value: auth,
-      child: MaterialApp(theme: adminTheme, home: Consumer<AdminAuthViewModel>(builder: (_, a, __) => a.isAuthenticated ? const AdminShell() : const AdminLoginPage())),
+      child: MaterialApp(
+          theme: adminTheme,
+          home: Consumer<AdminAuthViewModel>(
+              builder: (_, a, __) =>
+                  a.isAuthenticated ? const AdminShell() : const AdminLoginPage())),
     );
 
 Future<void> settle(WidgetTester tester) async {
@@ -53,13 +58,20 @@ void main() {
       tester.view.physicalSize = size;
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
-      final auth = AdminAuthViewModel(api: AdminDashboardApi(client: MockClient((r) async => file(r))));
+      final auth =
+          AdminAuthViewModel(api: AdminDashboardApi(client: MockClient((r) async => file(r))));
       await tester.pumpWidget(app(auth));
       await tester.enterText(find.byType(TextField).first, 'admin');
       await tester.enterText(find.byType(TextField).last, 'pw');
       await tester.tap(find.text('로그인'));
       await settle(tester);
-      for (final (tab, expected) in [('대시보드', '시간대별 이용'), ('사용자 행동', '재방문'), ('주차장 분석', '주차장 현황'), ('예측 분석', '모델 신뢰도'), ('활동 기록', '최근 활동')]) {
+      for (final (tab, expected) in [
+        ('대시보드', '시간대별 이용'),
+        ('사용자 행동', '재방문'),
+        ('주차장 분석', '주차장 현황'),
+        ('예측 분석', '모델 신뢰도'),
+        ('활동 기록', '최근 활동')
+      ]) {
         await tester.tap(find.text(tab).last);
         await settle(tester);
         expect(find.text(expected, skipOffstage: false), findsWidgets, reason: tab);
@@ -97,10 +109,15 @@ void main() {
   });
 
   test('서버 오류를 사용자가 이해할 수 있는 말로 바꾼다', () async {
-    final offline = AdminDashboardApi(client: MockClient((_) async => throw http.ClientException('XMLHttpRequest error')));
-    await expectLater(offline.fetchDashboardOverview(), throwsA(predicate((e) => '$e'.contains('서버에 연결할 수 없어요'))));
-    final denied = AdminDashboardApi(client: MockClient((_) async => http.Response.bytes(utf8.encode('{"detail":"비밀번호가 달라요"}'), 401)));
-    await expectLater(denied.signInAdmin(adminId: 'a', password: 'b'), throwsA(predicate((e) => '$e' == '비밀번호가 달라요')));
+    final offline = AdminDashboardApi(
+        client: MockClient((_) async => throw http.ClientException('XMLHttpRequest error')));
+    await expectLater(offline.fetchDashboardOverview(),
+        throwsA(predicate((e) => '$e'.contains('서버에 연결할 수 없어요'))));
+    final denied = AdminDashboardApi(
+        client: MockClient(
+            (_) async => http.Response.bytes(utf8.encode('{"detail":"비밀번호가 달라요"}'), 401)));
+    await expectLater(denied.signInAdmin(adminId: 'a', password: 'b'),
+        throwsA(predicate((e) => '$e' == '비밀번호가 달라요')));
   });
 
   test('혼잡 기준과 축 눈금', () {
@@ -114,7 +131,10 @@ void main() {
   });
 
   test('표 복사는 탭과 수식을 안전하게 바꾼다', () {
-    final text = activityToTsv([AdminActivityLogData(time: '10:00', action: '로그인', user: '=1+1', detail: 'a\tb', type: 'login')]);
+    final text = activityToTsv([
+      AdminActivityLogData(
+          time: '10:00', action: '로그인', user: '=1+1', detail: 'a\tb', type: 'login')
+    ]);
     expect(text.split('\n').last, "10:00\t'=1+1\t로그인\ta b");
   });
 }

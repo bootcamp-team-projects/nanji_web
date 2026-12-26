@@ -36,7 +36,11 @@ class BarList extends StatelessWidget {
             const SizedBox(height: 5),
             ClipRRect(
               borderRadius: BorderRadius.circular(4),
-              child: LinearProgressIndicator(value: (row.value / top).clamp(0, 1).toDouble(), minHeight: 9, color: row.color, backgroundColor: const Color(0xffedf2f6)),
+              child: LinearProgressIndicator(
+                  value: (row.value / top).clamp(0, 1).toDouble(),
+                  minHeight: 9,
+                  color: row.color,
+                  backgroundColor: const Color(0xffedf2f6)),
             ),
           ]),
         ),
@@ -55,7 +59,14 @@ class ColumnPoint {
 
 /// 세로 막대(값이 여러 개면 쌓아서 표시). 막대에 올리거나 누르면 값을 보여 줍니다.
 class ColumnChart extends StatelessWidget {
-  const ColumnChart({super.key, required this.points, this.names = const [''], this.colors = const [brand], this.unit = '', this.labelEvery = 1, this.height = 190});
+  const ColumnChart(
+      {super.key,
+      required this.points,
+      this.names = const [''],
+      this.colors = const [brand],
+      this.unit = '',
+      this.labelEvery = 1,
+      this.height = 190});
 
   final List<ColumnPoint> points;
   final List<String> names;
@@ -77,7 +88,11 @@ class ColumnChart extends StatelessWidget {
           child: Wrap(spacing: 16, runSpacing: 6, children: [
             for (var i = 0; i < names.length; i++)
               Row(mainAxisSize: MainAxisSize.min, children: [
-                Container(width: 11, height: 11, decoration: BoxDecoration(color: colors[i], borderRadius: BorderRadius.circular(3))),
+                Container(
+                    width: 11,
+                    height: 11,
+                    decoration:
+                        BoxDecoration(color: colors[i], borderRadius: BorderRadius.circular(3))),
                 const SizedBox(width: 6),
                 Text(names[i], style: Theme.of(context).textTheme.bodySmall),
               ]),
@@ -89,9 +104,12 @@ class ColumnChart extends StatelessWidget {
           SizedBox(
             width: 38,
             height: height,
-            child: Column(mainAxisAlignment: MainAxisAlignment.spaceBetween, crossAxisAlignment: CrossAxisAlignment.start, children: [
-              for (final v in [scale, scale ~/ 2, 0]) Text(comma(v), style: small),
-            ]),
+            child: Column(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  for (final v in [scale, scale ~/ 2, 0]) Text(comma(v), style: small),
+                ]),
           ),
           for (var i = 0; i < points.length; i++)
             Expanded(
@@ -99,22 +117,35 @@ class ColumnChart extends StatelessWidget {
                 triggerMode: TooltipTriggerMode.tap,
                 message: names.length == 1
                     ? '${points[i].label} ${comma(points[i].total)}$unit'
-                    : [points[i].label, for (var n = 0; n < names.length; n++) '${names[n]} ${comma(points[i].values[n])}$unit'].join('\n'),
+                    : [
+                        points[i].label,
+                        for (var n = 0; n < names.length; n++)
+                          '${names[n]} ${comma(points[i].values[n])}$unit'
+                      ].join('\n'),
                 child: Column(children: [
                   Container(
                     height: height,
                     alignment: Alignment.bottomCenter,
                     padding: EdgeInsets.symmetric(horizontal: points.length > 12 ? 2 : 9),
-                    decoration: const BoxDecoration(border: Border(bottom: BorderSide(color: line))),
+                    decoration:
+                        const BoxDecoration(border: Border(bottom: BorderSide(color: line))),
                     child: ClipRRect(
                       borderRadius: const BorderRadius.vertical(top: Radius.circular(4)),
-                      child: Column(mainAxisSize: MainAxisSize.min, verticalDirection: VerticalDirection.up, children: [
-                        for (var n = 0; n < points[i].values.length; n++) Container(height: (height - 6) * points[i].values[n] / scale, color: colors[n]),
-                      ]),
+                      child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          verticalDirection: VerticalDirection.up,
+                          children: [
+                            for (var n = 0; n < points[i].values.length; n++)
+                              Container(
+                                  height: (height - 6) * points[i].values[n] / scale,
+                                  color: colors[n]),
+                          ]),
                     ),
                   ),
                   const SizedBox(height: 7),
-                  if (i % labelEvery == 0) Text(points[i].label, style: small, maxLines: 1, softWrap: false, overflow: TextOverflow.visible),
+                  if (i % labelEvery == 0)
+                    Text(points[i].label,
+                        style: small, maxLines: 1, softWrap: false, overflow: TextOverflow.visible),
                 ]),
               ),
             ),
@@ -128,7 +159,7 @@ class ColumnChart extends StatelessWidget {
 int niceMax(int value) {
   if (value <= 4) return value <= 2 ? 2 : 4;
   final unit = math.pow(10, value.toString().length - 1).toInt();
-  for (final step in [1, 2, 4, 6, 8, 10]) {
+  for (final step in [1, 2, 3, 4, 6, 8, 10]) {
     if (value <= step * unit) return step * unit;
   }
   return value;

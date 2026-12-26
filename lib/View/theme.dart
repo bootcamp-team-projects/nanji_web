@@ -22,10 +22,8 @@ const levelFull = Color(0xffb3303c);
   return ('매우 혼잡', levelFull);
 }
 
-String comma(num value) => value
-    .round()
-    .toString()
-    .replaceAllMapped(RegExp(r'\B(?=(\d{3})+$)'), (_) => ',');
+String comma(num value) =>
+    value.round().toString().replaceAllMapped(RegExp(r'\B(?=(\d{3})+$)'), (_) => ',');
 
 String clock(DateTime t) =>
     '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';
@@ -35,8 +33,10 @@ final adminTheme = ThemeData(
   colorScheme: ColorScheme.fromSeed(seedColor: brand, primary: brand, surface: Colors.white),
   scaffoldBackgroundColor: canvas,
   textTheme: const TextTheme(
-    headlineSmall: TextStyle(fontSize: 24, fontWeight: FontWeight.w800, color: ink, letterSpacing: -.5),
-    titleLarge: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: ink, letterSpacing: -.2),
+    headlineSmall:
+        TextStyle(fontSize: 24, fontWeight: FontWeight.w800, color: ink, letterSpacing: -.5),
+    titleLarge:
+        TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: ink, letterSpacing: -.2),
     titleMedium: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: ink),
     bodyMedium: TextStyle(fontSize: 14.5, color: ink, height: 1.5),
     bodySmall: TextStyle(fontSize: 13, color: muted, height: 1.5),

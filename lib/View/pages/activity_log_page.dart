@@ -15,7 +15,10 @@ class ActivityLogPage extends StatelessWidget {
         fetch: api.fetchActivityLogOverview,
         builder: (context, data) => [
           StatStrip(items: [for (final i in data.insights) (i.title, i.value)]),
-          Panel(title: '최근 활동', note: '가장 최근 ${data.activities.length}건', child: ActivityTable(rows: data.activities)),
+          Panel(
+              title: '최근 활동',
+              note: '가장 최근 ${data.activities.length}건',
+              child: ActivityTable(rows: data.activities)),
         ],
       );
 }
@@ -55,7 +58,11 @@ class _ActivityTableState extends State<ActivityTable> {
       actions.update(r.action, (n) => n + 1, ifAbsent: () => 1);
     }
     final selected = actions.containsKey(_action) ? _action : null;
-    final rows = widget.rows.where((r) => (selected == null || r.action == selected) && (q.isEmpty || '${r.user} ${r.detail}'.toLowerCase().contains(q))).toList();
+    final rows = widget.rows
+        .where((r) =>
+            (selected == null || r.action == selected) &&
+            (q.isEmpty || '${r.user} ${r.detail}'.toLowerCase().contains(q)))
+        .toList();
     final small = Theme.of(context).textTheme.bodySmall;
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       Wrap(spacing: 8, runSpacing: 10, crossAxisAlignment: WrapCrossAlignment.center, children: [
@@ -66,28 +73,43 @@ class _ActivityTableState extends State<ActivityTable> {
               isDense: true,
               prefixIcon: const Icon(Icons.search),
               hintText: '사용자나 내용 검색',
-              enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: line)),
+              enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(10),
+                  borderSide: const BorderSide(color: line)),
               border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
             ),
             onChanged: (v) => setState(() => _query = v),
           ),
         ),
-        ChoiceChip(label: Text('전체 ${widget.rows.length}'), selected: selected == null, showCheckmark: false, onSelected: (_) => setState(() => _action = null)),
-        for (final e in actions.entries) ChoiceChip(label: Text('${e.key} ${e.value}'), selected: selected == e.key, showCheckmark: false, onSelected: (_) => setState(() => _action = e.key)),
+        ChoiceChip(
+            label: Text('전체 ${widget.rows.length}'),
+            selected: selected == null,
+            showCheckmark: false,
+            onSelected: (_) => setState(() => _action = null)),
+        for (final e in actions.entries)
+          ChoiceChip(
+              label: Text('${e.key} ${e.value}'),
+              selected: selected == e.key,
+              showCheckmark: false,
+              onSelected: (_) => setState(() => _action = e.key)),
         TextButton.icon(
           onPressed: rows.isEmpty
               ? null
               : () async {
                   final messenger = ScaffoldMessenger.of(context);
                   await Clipboard.setData(ClipboardData(text: activityToTsv(rows)));
-                  messenger.showSnackBar(SnackBar(content: Text('${rows.length}건을 복사했어요. 엑셀이나 시트에 붙여 넣으세요.')));
+                  messenger.showSnackBar(
+                      SnackBar(content: Text('${rows.length}건을 복사했어요. 엑셀이나 시트에 붙여 넣으세요.')));
                 },
           icon: const Icon(Icons.copy_rounded, size: 18),
           label: const Text('표 복사'),
         ),
       ]),
       const SizedBox(height: 14),
-      if (rows.isEmpty) const Padding(padding: EdgeInsets.symmetric(vertical: 28), child: Center(child: Text('조건에 맞는 활동이 없어요.'))),
+      if (rows.isEmpty)
+        const Padding(
+            padding: EdgeInsets.symmetric(vertical: 28),
+            child: Center(child: Text('조건에 맞는 활동이 없어요.'))),
       LayoutBuilder(
         builder: (context, box) => Column(children: [
           for (final r in rows)
@@ -97,7 +119,8 @@ class _ActivityTableState extends State<ActivityTable> {
               child: box.maxWidth < 620
                   ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       Row(children: [
-                        Expanded(child: Text(r.action, style: Theme.of(context).textTheme.titleMedium)),
+                        Expanded(
+                            child: Text(r.action, style: Theme.of(context).textTheme.titleMedium)),
                         Text(r.time, style: small),
                       ]),
                       Text('${r.user} · ${r.detail}', style: small),
@@ -105,7 +128,9 @@ class _ActivityTableState extends State<ActivityTable> {
                   : Row(children: [
                       SizedBox(width: 170, child: Text(r.time, style: small)),
                       SizedBox(width: 140, child: Text(r.user, overflow: TextOverflow.ellipsis)),
-                      SizedBox(width: 130, child: Text(r.action, style: Theme.of(context).textTheme.titleMedium)),
+                      SizedBox(
+                          width: 130,
+                          child: Text(r.action, style: Theme.of(context).textTheme.titleMedium)),
                       Expanded(child: Text(r.detail, style: small)),
                     ]),
             ),
