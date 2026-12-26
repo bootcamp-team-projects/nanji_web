@@ -1,68 +1,66 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 
 import '../Service/admin_dashboard_api.dart';
 
 class AdminAuthViewModel extends ChangeNotifier {
-  AdminAuthViewModel({AdminDashboardApi? api}) : _api = api ?? AdminDashboardApi();
+  AdminAuthViewModel({AdminDashboardApi? api}) : _server = api ?? AdminDashboardApi();
 
-  final AdminDashboardApi _api;
+  final AdminDashboardApi _server;
   bool _isAuthenticated = false;
+  bool _isDemo = false;
   bool _isSubmitting = false;
   String? _errorMessage;
-  String? _currentAdminId;
-  String? _currentAdminName;
-  String? _currentAdminRole;
+  String? _adminName;
 
   bool get isAuthenticated => _isAuthenticated;
+  bool get isDemo => _isDemo;
   bool get isSubmitting => _isSubmitting;
   String? get errorMessage => _errorMessage;
-  String? get currentAdminId => _currentAdminId;
-  String? get currentAdminName => _currentAdminName;
-  String? get currentAdminRole => _currentAdminRole;
+  String? get adminName => _adminName;
 
-  Future<bool> signIn({
-    required String adminId,
-    required String password,
-  }) async {
-    _errorMessage = null;
+  /// 화면들이 쓰는 데이터 출처. 예시 모드에서는 서버에 요청하지 않습니다.
+  late AdminDashboardApi api = _server;
 
-    final trimmedId = adminId.trim();
-    if (trimmedId.isEmpty || password.trim().isEmpty) {
+  Future<bool> signIn({required String adminId, required String password}) async {
+    final id = adminId.trim();
+    if (id.isEmpty || password.isEmpty) {
       _errorMessage = '관리자 ID와 비밀번호를 모두 입력해 주세요.';
       notifyListeners();
       return false;
     }
-
+    _errorMessage = null;
     _isSubmitting = true;
     notifyListeners();
-
     try {
-      final result = await _api.signInAdmin(
-        adminId: trimmedId,
-        password: password.trim(),
-      );
-      _isSubmitting = false;
+      final result = await _server.signInAdmin(adminId: id, password: password);
+      _adminName = result.adminName;
       _isAuthenticated = true;
-      _currentAdminId = result.adminLoginId;
-      _currentAdminName = result.adminName;
-      _currentAdminRole = result.adminRole;
-      notifyListeners();
-      return true;
+      _isDemo = false;
+      api = _server;
     } catch (error) {
+      _errorMessage = error.toString();
+    } finally {
       _isSubmitting = false;
-      _errorMessage = error.toString().replaceFirst('Exception: ', '');
       notifyListeners();
-      return false;
     }
+    return _isAuthenticated;
+  }
+
+  void enterDemo() {
+    api = AdminDashboardApi(demo: true);
+    _adminName = '예시 화면';
+    _errorMessage = null;
+    _isDemo = true;
+    _isAuthenticated = true;
+    notifyListeners();
   }
 
   void signOut() {
-    _isAuthenticated = false;
-    _isSubmitting = false;
+    api = _server;
+    _adminName = null;
     _errorMessage = null;
-    _currentAdminId = null;
-    _currentAdminName = null;
-    _currentAdminRole = null;
+    _isDemo = false;
+    _isAuthenticated = false;
     notifyListeners();
   }
 }

@@ -1,5 +1,7 @@
+import 'dart:async';
 import 'dart:convert';
 
+import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
 
 class AdminLoginResult {
@@ -21,85 +23,6 @@ class AdminLoginResult {
       adminLoginId: json['admin_login_id'] as String? ?? '',
       adminName: json['admin_name'] as String? ?? '-',
       adminRole: json['admin_role'] as String? ?? 'admin',
-    );
-  }
-}
-
-class AdminParkingLotItem {
-  AdminParkingLotItem({
-    required this.id,
-    required this.displayName,
-    required this.totalSpaces,
-    required this.supportsPrediction,
-    required this.supportsRealtime,
-  });
-
-  final int id;
-  final String displayName;
-  final int totalSpaces;
-  final bool supportsPrediction;
-  final bool supportsRealtime;
-
-  factory AdminParkingLotItem.fromJson(Map<String, dynamic> json) {
-    return AdminParkingLotItem(
-      id: json['p_id'] as int,
-      displayName: json['p_display_name'] as String? ?? '-',
-      totalSpaces: json['p_total_spaces'] as int? ?? 0,
-      supportsPrediction: _asBool(json['p_supports_prediction']),
-      supportsRealtime: _asBool(json['p_supports_realtime_congestion']),
-    );
-  }
-}
-
-class AdminCurrentStatusItem {
-  AdminCurrentStatusItem({
-    required this.parkingLotName,
-    required this.hasData,
-    required this.availableSpaces,
-    required this.occupiedSpaces,
-    required this.occupancyRate,
-    required this.congestionLevel,
-  });
-
-  final String parkingLotName;
-  final bool hasData;
-  final int availableSpaces;
-  final int occupiedSpaces;
-  final double occupancyRate;
-  final String congestionLevel;
-
-  factory AdminCurrentStatusItem.fromJson(Map<String, dynamic> json) {
-    final item = json['item'] as Map<String, dynamic>?;
-    return AdminCurrentStatusItem(
-      parkingLotName: json['parking_lot_name'] as String? ?? '-',
-      hasData: _asBool(json['has_data']),
-      availableSpaces: item?['ps_available_spaces'] as int? ?? 0,
-      occupiedSpaces: item?['ps_occupied_spaces'] as int? ?? 0,
-      occupancyRate: double.tryParse((item?['ps_occupancy_rate'] ?? '0').toString()) ?? 0,
-      congestionLevel: item?['ps_congestion_level'] as String? ?? 'unknown',
-    );
-  }
-}
-
-class AdminPredictionItem {
-  AdminPredictionItem({
-    required this.predictedTime,
-    required this.availableSpaces,
-    required this.occupancyRate,
-    required this.congestionLevel,
-  });
-
-  final String predictedTime;
-  final int availableSpaces;
-  final double occupancyRate;
-  final String congestionLevel;
-
-  factory AdminPredictionItem.fromJson(Map<String, dynamic> json) {
-    return AdminPredictionItem(
-      predictedTime: json['pp_predicted_time'] as String? ?? '',
-      availableSpaces: json['pp_predicted_available_spaces'] as int? ?? 0,
-      occupancyRate: double.tryParse((json['pp_predicted_occupancy_rate'] ?? '0').toString()) ?? 0,
-      congestionLevel: json['pp_predicted_congestion_level'] as String? ?? 'unknown',
     );
   }
 }
@@ -885,99 +808,79 @@ class AdminActivityLogOverviewData {
   }
 }
 
-class AdminDashboardApi {
-  AdminDashboardApi({http.Client? client}) : _client = client ?? http.Client();
+/// 화면에 그대로 보여 줄 수 있는 문장을 담은 오류.
+class ApiException implements Exception {
+  const ApiException(this.message);
+  final String message;
 
-  static const String baseUrl = 'http://127.0.0.1:8000';
+  @override
+  String toString() => message;
+}
+
+class AdminDashboardApi {
+  AdminDashboardApi({http.Client? client, this.demo = false})
+      : _client = client ?? http.Client();
+
+  /// 배포할 때 `--dart-define=API_BASE_URL=https://...` 로 바꿉니다.
+  static const baseUrl = String.fromEnvironment('API_BASE_URL', defaultValue: 'http://127.0.0.1:8000');
+  static const _timeout = Duration(seconds: 12);
+
   final http.Client _client;
 
-  Future<AdminLoginResult> signInAdmin({
-    required String adminId,
-    required String password,
-  }) async {
-    final response = await _client.post(
-      Uri.parse('$baseUrl/api/v1/admin/auth/login'),
-      headers: const {'Content-Type': 'application/json'},
-      body: jsonEncode({
-        'admin_id': adminId,
-        'password': password,
-      }),
-    );
-    _ensureSuccess(response);
-    final decoded = jsonDecode(response.body) as Map<String, dynamic>;
-    return AdminLoginResult.fromJson(decoded);
+  /// true면 서버 대신 assets/demo의 예시 데이터를 읽습니다.
+  final bool demo;
+
+  Future<AdminLoginResult> signInAdmin({required String adminId, required String password}) async {
+    final body = await _send(() => _client.post(
+          Uri.parse('$baseUrl/api/v1/admin/auth/login'),
+          headers: const {'Content-Type': 'application/json'},
+          body: jsonEncode({'admin_id': adminId, 'password': password}),
+        ));
+    return AdminLoginResult.fromJson(body);
   }
 
-  Future<AdminDashboardOverviewData> fetchDashboardOverview() async {
-    final response = await _client.get(Uri.parse('$baseUrl/api/v1/admin/dashboard/overview'));
-    _ensureSuccess(response);
-    final decoded = jsonDecode(response.body) as Map<String, dynamic>;
-    return AdminDashboardOverviewData.fromJson(decoded);
-  }
+  Future<AdminDashboardOverviewData> fetchDashboardOverview() async =>
+      AdminDashboardOverviewData.fromJson(await _overview('dashboard'));
 
-  Future<AdminParkingAnalysisOverviewData> fetchParkingAnalysisOverview() async {
-    final response = await _client.get(Uri.parse('$baseUrl/api/v1/admin/parking-analysis/overview'));
-    _ensureSuccess(response);
-    final decoded = jsonDecode(response.body) as Map<String, dynamic>;
-    return AdminParkingAnalysisOverviewData.fromJson(decoded);
-  }
+  Future<AdminParkingAnalysisOverviewData> fetchParkingAnalysisOverview() async =>
+      AdminParkingAnalysisOverviewData.fromJson(await _overview('parking-analysis'));
 
-  Future<AdminPredictionAnalysisOverviewData> fetchPredictionAnalysisOverview() async {
-    final response = await _client.get(Uri.parse('$baseUrl/api/v1/admin/prediction-analysis/overview'));
-    _ensureSuccess(response);
-    final decoded = jsonDecode(response.body) as Map<String, dynamic>;
-    return AdminPredictionAnalysisOverviewData.fromJson(decoded);
-  }
+  Future<AdminPredictionAnalysisOverviewData> fetchPredictionAnalysisOverview() async =>
+      AdminPredictionAnalysisOverviewData.fromJson(await _overview('prediction-analysis'));
 
+  Future<AdminUserBehaviorOverviewData> fetchUserBehaviorOverview() async =>
+      AdminUserBehaviorOverviewData.fromJson(await _overview('user-behavior'));
 
-  Future<AdminUserBehaviorOverviewData> fetchUserBehaviorOverview() async {
-    final response = await _client.get(Uri.parse('$baseUrl/api/v1/admin/user-behavior/overview'));
-    _ensureSuccess(response);
-    final decoded = jsonDecode(response.body) as Map<String, dynamic>;
-    return AdminUserBehaviorOverviewData.fromJson(decoded);
-  }
+  Future<AdminActivityLogOverviewData> fetchActivityLogOverview() async =>
+      AdminActivityLogOverviewData.fromJson(await _overview('activity-log'));
 
-  Future<AdminActivityLogOverviewData> fetchActivityLogOverview() async {
-    final response = await _client.get(Uri.parse('$baseUrl/api/v1/admin/activity-log/overview'));
-    _ensureSuccess(response);
-    final decoded = jsonDecode(response.body) as Map<String, dynamic>;
-    return AdminActivityLogOverviewData.fromJson(decoded);
-  }
-
-  Future<List<AdminParkingLotItem>> fetchParkingLots() async {
-    final response = await _client.get(Uri.parse('$baseUrl/api/v1/parking/lots'));
-    _ensureSuccess(response);
-    final decoded = jsonDecode(response.body) as Map<String, dynamic>;
-    final items = decoded['items'] as List<dynamic>? ?? [];
-    return items.map((item) => AdminParkingLotItem.fromJson(item as Map<String, dynamic>)).toList();
-  }
-
-  Future<AdminCurrentStatusItem> fetchCurrentStatus({int parkingLotId = 1}) async {
-    final response = await _client.get(Uri.parse('$baseUrl/api/v1/parking/current/$parkingLotId'));
-    _ensureSuccess(response);
-    final decoded = jsonDecode(response.body) as Map<String, dynamic>;
-    return AdminCurrentStatusItem.fromJson(decoded);
-  }
-
-  Future<List<AdminPredictionItem>> fetchPredictions({int parkingLotId = 1, int limit = 24}) async {
-    final response = await _client.get(Uri.parse('$baseUrl/api/v1/predictions/$parkingLotId?limit=$limit'));
-    _ensureSuccess(response);
-    final decoded = jsonDecode(response.body) as Map<String, dynamic>;
-    final items = decoded['items'] as List<dynamic>? ?? [];
-    return items.map((item) => AdminPredictionItem.fromJson(item as Map<String, dynamic>)).toList();
-  }
-
-  void _ensureSuccess(http.Response response) {
-    if (response.statusCode < 200 || response.statusCode >= 300) {
-      String? detail;
-      try {
-        final decoded = jsonDecode(response.body);
-        if (decoded is Map<String, dynamic>) {
-          detail = decoded['detail'] as String?;
-        }
-      } catch (_) {}
-      throw Exception(detail ?? 'API 요청 실패: ${response.statusCode}');
+  Future<Map<String, dynamic>> _overview(String name) async {
+    if (demo) {
+      final text = await rootBundle.loadString('assets/demo/$name.json');
+      return jsonDecode(text) as Map<String, dynamic>;
     }
+    return _send(() => _client.get(Uri.parse('$baseUrl/api/v1/admin/$name/overview')));
+  }
+
+  Future<Map<String, dynamic>> _send(Future<http.Response> Function() request) async {
+    final http.Response response;
+    try {
+      response = await request().timeout(_timeout);
+    } on TimeoutException {
+      throw const ApiException('서버 응답이 늦어지고 있어요. 잠시 후 다시 시도해 주세요.');
+    } catch (_) {
+      throw const ApiException('서버에 연결할 수 없어요. 서버가 켜져 있는지 확인해 주세요.');
+    }
+    Object? body;
+    try {
+      body = jsonDecode(utf8.decode(response.bodyBytes));
+    } catch (_) {
+      body = null;
+    }
+    if (response.statusCode >= 200 && response.statusCode < 300 && body is Map<String, dynamic>) return body;
+    final detail = body is Map<String, dynamic> ? body['detail'] : null;
+    if (response.statusCode < 500 && detail is String) throw ApiException(detail);
+    throw ApiException('서버에서 정보를 가져오지 못했어요. (오류 ${response.statusCode})');
   }
 }
 

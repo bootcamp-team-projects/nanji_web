@@ -1,0 +1,33 @@
+name: Flutter admin check
+on:
+  push:
+    branches: ['feature/admin-web-v2']
+  pull_request:
+concurrency:
+  group: flutter-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.32.8
+          cache: true
+      - name: Test and build
+        run: |
+          set -o pipefail
+          TMPDIR="$RUNNER_TEMP" FORMAT=1 bash build.sh 2>&1 | tee build.log
+      - name: Publish result for review
+        if: ${{ always() && github.event_name == 'push' }}
+        run: |
+          out="$RUNNER_TEMP/out"; mkdir -p "$out"; cp build.log "$out/" || true
+          [ -d build/web ] && cp -r build/web "$out/web"
+          mkdir -p "$out/src"; cp -r lib test "$out/src/"
+          cd "$out"; git init -q; git add -A
+          git -c user.name=github-actions -c user.email=actions@users.noreply.github.com commit -qm "Build of ${GITHUB_SHA}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}" HEAD:refs/heads/ci/web-build

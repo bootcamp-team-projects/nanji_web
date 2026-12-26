@@ -1,0 +1,228 @@
+{
+ "generated_at": "2026-12-26 15:20:00",
+ "metrics": [
+  {
+   "key": "today_visitors",
+   "label": "오늘 방문자",
+   "value": 34,
+   "display_value": "34명"
+  },
+  {
+   "key": "congestion_views",
+   "label": "혼잡도 조회",
+   "value": 33,
+   "display_value": "33회"
+  },
+  {
+   "key": "prediction_views",
+   "label": "예측 조회",
+   "value": 27,
+   "display_value": "27회"
+  },
+  {
+   "key": "departure_timing_views",
+   "label": "출발 타이밍",
+   "value": 11,
+   "display_value": "11회"
+  },
+  {
+   "key": "map_views",
+   "label": "지도 클릭",
+   "value": 17,
+   "display_value": "17회"
+  },
+  {
+   "key": "favorites",
+   "label": "즐겨찾기",
+   "value": 66,
+   "display_value": "66건"
+  }
+ ],
+ "parking_overview": {
+  "parking_lot_id": 1,
+  "parking_lot_name": "난지 한강공원",
+  "total_spaces": 620,
+  "available_spaces": 318,
+  "occupied_spaces": 302,
+  "occupancy_rate": 48.71,
+  "congestion_level": "normal",
+  "has_realtime_data": true
+ },
+ "insights": [
+  {
+   "id": 1,
+   "type": "info",
+   "message": "오늘 접속 사용자 중 94%가 재방문 사용자입니다.",
+   "time": "10분 전"
+  },
+  {
+   "id": 2,
+   "type": "warning",
+   "message": "예측 조회 대비 출발 타이밍 전환율은 41%입니다.",
+   "time": "25분 전"
+  },
+  {
+   "id": 3,
+   "type": "info",
+   "message": "오늘 가장 활동이 많은 시간대는 10시입니다.",
+   "time": "1시간 전"
+  }
+ ],
+ "hourly_usage": [
+  {
+   "hour": 0,
+   "value": 0
+  },
+  {
+   "hour": 1,
+   "value": 0
+  },
+  {
+   "hour": 2,
+   "value": 0
+  },
+  {
+   "hour": 3,
+   "value": 0
+  },
+  {
+   "hour": 4,
+   "value": 0
+  },
+  {
+   "hour": 5,
+   "value": 0
+  },
+  {
+   "hour": 6,
+   "value": 0
+  },
+  {
+   "hour": 7,
+   "value": 6
+  },
+  {
+   "hour": 8,
+   "value": 12
+  },
+  {
+   "hour": 9,
+   "value": 10
+  },
+  {
+   "hour": 10,
+   "value": 28
+  },
+  {
+   "hour": 11,
+   "value": 23
+  },
+  {
+   "hour": 12,
+   "value": 8
+  },
+  {
+   "hour": 13,
+   "value": 17
+  },
+  {
+   "hour": 14,
+   "value": 25
+  },
+  {
+   "hour": 15,
+   "value": 2
+  },
+  {
+   "hour": 16,
+   "value": 0
+  },
+  {
+   "hour": 17,
+   "value": 0
+  },
+  {
+   "hour": 18,
+   "value": 0
+  },
+  {
+   "hour": 19,
+   "value": 0
+  },
+  {
+   "hour": 20,
+   "value": 0
+  },
+  {
+   "hour": 21,
+   "value": 0
+  },
+  {
+   "hour": 22,
+   "value": 0
+  },
+  {
+   "hour": 23,
+   "value": 0
+  }
+ ],
+ "feature_usage": [
+  {
+   "key": "congestion_view",
+   "name": "혼잡도 조회",
+   "value": 33
+  },
+  {
+   "key": "prediction_view",
+   "name": "예측 조회",
+   "value": 27
+  },
+  {
+   "key": "departure_timing_view",
+   "name": "출발 타이밍",
+   "value": 11
+  },
+  {
+   "key": "map_view",
+   "name": "지도 보기",
+   "value": 17
+  },
+  {
+   "key": "favorite_total",
+   "name": "즐겨찾기",
+   "value": 4
+  }
+ ],
+ "funnel": [
+  {
+   "key": "login",
+   "label": "로그인",
+   "count": 34,
+   "rate": 100
+  },
+  {
+   "key": "congestion_view",
+   "label": "혼잡도 확인",
+   "count": 30,
+   "rate": 88
+  },
+  {
+   "key": "prediction_view",
+   "label": "예측 확인",
+   "count": 24,
+   "rate": 71
+  },
+  {
+   "key": "departure_timing_view",
+   "label": "출발 타이밍",
+   "count": 11,
+   "rate": 32
+  },
+  {
+   "key": "map_or_favorite",
+   "label": "지도/즐겨찾기",
+   "count": 19,
+   "rate": 56
+  }
+ ]
+}
