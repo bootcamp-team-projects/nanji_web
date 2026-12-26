@@ -1,0 +1,241 @@
+{
+ "generated_at": "2026-12-26 15:20:00",
+ "metrics": [
+  {
+   "key": "favorites_total",
+   "label": "총 즐겨찾기",
+   "value": "66건"
+  },
+  {
+   "key": "map_usage_rate",
+   "label": "지도 사용률",
+   "value": "9%"
+  },
+  {
+   "key": "popular_lot",
+   "label": "가장 인기있는 주차장",
+   "value": "난지 한강공원"
+  }
+ ],
+ "lot_rows": [
+  {
+   "id": 1,
+   "display_name": "난지 한강공원",
+   "total_spaces": 620,
+   "supports_realtime": true,
+   "supports_prediction": true,
+   "available_spaces": 318,
+   "occupied_spaces": 302,
+   "occupancy_rate": 48.71,
+   "status_label": "운영 중",
+   "has_realtime_data": true
+  },
+  {
+   "id": 2,
+   "display_name": "망원 한강공원",
+   "total_spaces": 332,
+   "supports_realtime": true,
+   "supports_prediction": false,
+   "available_spaces": 91,
+   "occupied_spaces": 241,
+   "occupancy_rate": 72.59,
+   "status_label": "운영 중",
+   "has_realtime_data": true
+  },
+  {
+   "id": 3,
+   "display_name": "여의도 한강공원",
+   "total_spaces": 1776,
+   "supports_realtime": true,
+   "supports_prediction": false,
+   "available_spaces": 0,
+   "occupied_spaces": 0,
+   "occupancy_rate": 0.0,
+   "status_label": "정보 준비 중",
+   "has_realtime_data": false
+  },
+  {
+   "id": 4,
+   "display_name": "뚝섬 한강공원",
+   "total_spaces": 674,
+   "supports_realtime": true,
+   "supports_prediction": false,
+   "available_spaces": 219,
+   "occupied_spaces": 455,
+   "occupancy_rate": 67.51,
+   "status_label": "운영 중",
+   "has_realtime_data": true
+  },
+  {
+   "id": 5,
+   "display_name": "잠실 한강공원",
+   "total_spaces": 387,
+   "supports_realtime": true,
+   "supports_prediction": false,
+   "available_spaces": 31,
+   "occupied_spaces": 356,
+   "occupancy_rate": 91.99,
+   "status_label": "운영 중",
+   "has_realtime_data": true
+  },
+  {
+   "id": 6,
+   "display_name": "강서 한강공원",
+   "total_spaces": 99,
+   "supports_realtime": true,
+   "supports_prediction": false,
+   "available_spaces": 78,
+   "occupied_spaces": 21,
+   "occupancy_rate": 21.21,
+   "status_label": "운영 중",
+   "has_realtime_data": true
+  }
+ ],
+ "selection_data": [
+  {
+   "label": "난지 한강공원",
+   "count": 1105
+  },
+  {
+   "label": "망원 한강공원",
+   "count": 344
+  },
+  {
+   "label": "여의도 한강공원",
+   "count": 341
+  },
+  {
+   "label": "뚝섬 한강공원",
+   "count": 297
+  },
+  {
+   "label": "잠실 한강공원",
+   "count": 210
+  },
+  {
+   "label": "강서 한강공원",
+   "count": 107
+  }
+ ],
+ "map_usage_data": [
+  {
+   "label": "난지 한강공원",
+   "count": 147
+  },
+  {
+   "label": "망원 한강공원",
+   "count": 49
+  },
+  {
+   "label": "여의도 한강공원",
+   "count": 51
+  },
+  {
+   "label": "뚝섬 한강공원",
+   "count": 35
+  },
+  {
+   "label": "잠실 한강공원",
+   "count": 26
+  },
+  {
+   "label": "강서 한강공원",
+   "count": 13
+  }
+ ],
+ "avg_duration_data": [
+  {
+   "label": "0~5분",
+   "count": 387
+  },
+  {
+   "label": "5~15분",
+   "count": 569
+  },
+  {
+   "label": "15분+",
+   "count": 30
+  }
+ ],
+ "weekly_parking_data": [
+  {
+   "label": "월",
+   "primary": 130,
+   "secondary": 59,
+   "tertiary": 31
+  },
+  {
+   "label": "화",
+   "primary": 162,
+   "secondary": 39,
+   "tertiary": 29
+  },
+  {
+   "label": "수",
+   "primary": 121,
+   "secondary": 49,
+   "tertiary": 39
+  },
+  {
+   "label": "목",
+   "primary": 104,
+   "secondary": 49,
+   "tertiary": 48
+  },
+  {
+   "label": "금",
+   "primary": 143,
+   "secondary": 42,
+   "tertiary": 34
+  },
+  {
+   "label": "토",
+   "primary": 221,
+   "secondary": 81,
+   "tertiary": 70
+  },
+  {
+   "label": "일",
+   "primary": 224,
+   "secondary": 73,
+   "tertiary": 70
+  }
+ ],
+ "favorite_ranking": [
+  {
+   "rank": 1,
+   "name": "난지 한강공원",
+   "count": 27,
+   "trend": "same",
+   "change": 0
+  },
+  {
+   "rank": 2,
+   "name": "여의도 한강공원",
+   "count": 13,
+   "trend": "down",
+   "change": 14
+  },
+  {
+   "rank": 3,
+   "name": "망원 한강공원",
+   "count": 11,
+   "trend": "down",
+   "change": 2
+  },
+  {
+   "rank": 4,
+   "name": "뚝섬 한강공원",
+   "count": 7,
+   "trend": "down",
+   "change": 4
+  },
+  {
+   "rank": 5,
+   "name": "잠실 한강공원",
+   "count": 6,
+   "trend": "down",
+   "change": 1
+  }
+ ]
+}

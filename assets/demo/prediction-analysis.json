@@ -1,0 +1,466 @@
+{
+ "generated_at": "2026-12-26 15:20:00",
+ "metrics": [
+  {
+   "key": "prediction_count",
+   "label": "예측 적재 수",
+   "value": "315건"
+  },
+  {
+   "key": "avg_occupancy",
+   "label": "평균 예측 점유율",
+   "value": "56%"
+  },
+  {
+   "key": "peak_prediction_hour",
+   "label": "가장 많이 조회된 예측 시간",
+   "value": "6시"
+  },
+  {
+   "key": "departure_views",
+   "label": "출발 타이밍 조회",
+   "value": "350회"
+  }
+ ],
+ "prediction_by_hour": [
+  {
+   "label": "0시",
+   "count": 0
+  },
+  {
+   "label": "1시",
+   "count": 0
+  },
+  {
+   "label": "2시",
+   "count": 0
+  },
+  {
+   "label": "3시",
+   "count": 0
+  },
+  {
+   "label": "4시",
+   "count": 0
+  },
+  {
+   "label": "5시",
+   "count": 0
+  },
+  {
+   "label": "6시",
+   "count": 21
+  },
+  {
+   "label": "7시",
+   "count": 21
+  },
+  {
+   "label": "8시",
+   "count": 21
+  },
+  {
+   "label": "9시",
+   "count": 21
+  },
+  {
+   "label": "10시",
+   "count": 21
+  },
+  {
+   "label": "11시",
+   "count": 21
+  },
+  {
+   "label": "12시",
+   "count": 21
+  },
+  {
+   "label": "13시",
+   "count": 21
+  },
+  {
+   "label": "14시",
+   "count": 21
+  },
+  {
+   "label": "15시",
+   "count": 21
+  },
+  {
+   "label": "16시",
+   "count": 21
+  },
+  {
+   "label": "17시",
+   "count": 21
+  },
+  {
+   "label": "18시",
+   "count": 21
+  },
+  {
+   "label": "19시",
+   "count": 21
+  },
+  {
+   "label": "20시",
+   "count": 21
+  },
+  {
+   "label": "21시",
+   "count": 0
+  },
+  {
+   "label": "22시",
+   "count": 0
+  },
+  {
+   "label": "23시",
+   "count": 0
+  }
+ ],
+ "departure_timing": [
+  {
+   "label": "0시",
+   "count": 0
+  },
+  {
+   "label": "1시",
+   "count": 0
+  },
+  {
+   "label": "2시",
+   "count": 0
+  },
+  {
+   "label": "3시",
+   "count": 0
+  },
+  {
+   "label": "4시",
+   "count": 0
+  },
+  {
+   "label": "5시",
+   "count": 1
+  },
+  {
+   "label": "6시",
+   "count": 3
+  },
+  {
+   "label": "7시",
+   "count": 11
+  },
+  {
+   "label": "8시",
+   "count": 28
+  },
+  {
+   "label": "9시",
+   "count": 25
+  },
+  {
+   "label": "10시",
+   "count": 28
+  },
+  {
+   "label": "11시",
+   "count": 35
+  },
+  {
+   "label": "12시",
+   "count": 22
+  },
+  {
+   "label": "13시",
+   "count": 29
+  },
+  {
+   "label": "14시",
+   "count": 42
+  },
+  {
+   "label": "15시",
+   "count": 32
+  },
+  {
+   "label": "16시",
+   "count": 25
+  },
+  {
+   "label": "17시",
+   "count": 25
+  },
+  {
+   "label": "18시",
+   "count": 13
+  },
+  {
+   "label": "19시",
+   "count": 12
+  },
+  {
+   "label": "20시",
+   "count": 8
+  },
+  {
+   "label": "21시",
+   "count": 5
+  },
+  {
+   "label": "22시",
+   "count": 4
+  },
+  {
+   "label": "23시",
+   "count": 2
+  }
+ ],
+ "hourly_pattern": [
+  {
+   "label": "0시",
+   "primary": 0,
+   "secondary": 0,
+   "tertiary": 0
+  },
+  {
+   "label": "1시",
+   "primary": 0,
+   "secondary": 0,
+   "tertiary": 0
+  },
+  {
+   "label": "2시",
+   "primary": 0,
+   "secondary": 0,
+   "tertiary": 0
+  },
+  {
+   "label": "3시",
+   "primary": 0,
+   "secondary": 0,
+   "tertiary": 0
+  },
+  {
+   "label": "4시",
+   "primary": 0,
+   "secondary": 0,
+   "tertiary": 0
+  },
+  {
+   "label": "5시",
+   "primary": 0,
+   "secondary": 0,
+   "tertiary": 0
+  },
+  {
+   "label": "6시",
+   "primary": 21,
+   "secondary": 0,
+   "tertiary": 0
+  },
+  {
+   "label": "7시",
+   "primary": 20,
+   "secondary": 1,
+   "tertiary": 0
+  },
+  {
+   "label": "8시",
+   "primary": 15,
+   "secondary": 6,
+   "tertiary": 0
+  },
+  {
+   "label": "9시",
+   "primary": 4,
+   "secondary": 17,
+   "tertiary": 0
+  },
+  {
+   "label": "10시",
+   "primary": 0,
+   "secondary": 20,
+   "tertiary": 1
+  },
+  {
+   "label": "11시",
+   "primary": 0,
+   "secondary": 16,
+   "tertiary": 5
+  },
+  {
+   "label": "12시",
+   "primary": 0,
+   "secondary": 14,
+   "tertiary": 7
+  },
+  {
+   "label": "13시",
+   "primary": 0,
+   "secondary": 1,
+   "tertiary": 20
+  },
+  {
+   "label": "14시",
+   "primary": 0,
+   "secondary": 0,
+   "tertiary": 21
+  },
+  {
+   "label": "15시",
+   "primary": 0,
+   "secondary": 0,
+   "tertiary": 21
+  },
+  {
+   "label": "16시",
+   "primary": 0,
+   "secondary": 4,
+   "tertiary": 17
+  },
+  {
+   "label": "17시",
+   "primary": 0,
+   "secondary": 15,
+   "tertiary": 6
+  },
+  {
+   "label": "18시",
+   "primary": 0,
+   "secondary": 18,
+   "tertiary": 3
+  },
+  {
+   "label": "19시",
+   "primary": 7,
+   "secondary": 14,
+   "tertiary": 0
+  },
+  {
+   "label": "20시",
+   "primary": 17,
+   "secondary": 4,
+   "tertiary": 0
+  },
+  {
+   "label": "21시",
+   "primary": 0,
+   "secondary": 0,
+   "tertiary": 0
+  },
+  {
+   "label": "22시",
+   "primary": 0,
+   "secondary": 0,
+   "tertiary": 0
+  },
+  {
+   "label": "23시",
+   "primary": 0,
+   "secondary": 0,
+   "tertiary": 0
+  }
+ ],
+ "weekly_prediction": [
+  {
+   "label": "월",
+   "primary": 15,
+   "secondary": 18,
+   "tertiary": 12
+  },
+  {
+   "label": "화",
+   "primary": 15,
+   "secondary": 20,
+   "tertiary": 10
+  },
+  {
+   "label": "수",
+   "primary": 13,
+   "secondary": 20,
+   "tertiary": 12
+  },
+  {
+   "label": "목",
+   "primary": 14,
+   "secondary": 19,
+   "tertiary": 12
+  },
+  {
+   "label": "금",
+   "primary": 14,
+   "secondary": 20,
+   "tertiary": 11
+  },
+  {
+   "label": "토",
+   "primary": 7,
+   "secondary": 17,
+   "tertiary": 21
+  },
+  {
+   "label": "일",
+   "primary": 6,
+   "secondary": 16,
+   "tertiary": 23
+  }
+ ],
+ "accuracy_trend": [
+  {
+   "label": "1시간 이내",
+   "accuracy": 91,
+   "usage": 105
+  },
+  {
+   "label": "2시간 이내",
+   "accuracy": 86,
+   "usage": 105
+  },
+  {
+   "label": "3시간 이상",
+   "accuracy": 79,
+   "usage": 105
+  }
+ ],
+ "post_actions": [
+  {
+   "label": "출발 타이밍 이동",
+   "count": 339,
+   "rate": 52.64
+  },
+  {
+   "label": "지도 보기",
+   "count": 313,
+   "rate": 48.6
+  },
+  {
+   "label": "즐겨찾기 추가",
+   "count": 89,
+   "rate": 13.82
+  }
+ ],
+ "congestion_prediction": [
+  {
+   "label": "여유",
+   "prediction": 84,
+   "no_prediction": 1
+  },
+  {
+   "label": "보통",
+   "prediction": 130,
+   "no_prediction": 2
+  },
+  {
+   "label": "혼잡",
+   "prediction": 101,
+   "no_prediction": 2
+  }
+ ],
+ "prediction_insight": "예측 데이터는 6시에 가장 많이 생성되거나 조회되었습니다.",
+ "departure_insight": "예측 조회 대비 출발 타이밍 전환율은 54%입니다.",
+ "hourly_insight": "현재 적재된 예측은 평균 점유율 56% 수준입니다.",
+ "congestion_insight": "혼잡도 분포는 예측 데이터와 최신 실시간 상태를 함께 비교합니다."
+}

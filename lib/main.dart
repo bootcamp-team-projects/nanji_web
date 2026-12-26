@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import 'VM/admin_auth_viewmodel.dart';
 import 'View/admin_login_page.dart';
 import 'View/admin_shell.dart';
+import 'View/theme.dart';
 
 void main() {
   runApp(const NanjiAdminApp());
@@ -15,17 +16,9 @@ class NanjiAdminApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: '자리난지 관리자 대시보드',
+      title: '자리난지 관리자',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        useMaterial3: true,
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFFB5E0F5),
-          brightness: Brightness.light,
-        ),
-        scaffoldBackgroundColor: const Color(0xFFF3F4F6),
-        fontFamily: 'Pretendard',
-      ),
+      theme: adminTheme,
       home: ChangeNotifierProvider(
         create: (_) => AdminAuthViewModel(),
         child: const AdminAppEntry(),

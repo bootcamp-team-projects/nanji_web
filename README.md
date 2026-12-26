@@ -1,36 +1,42 @@
-# Nanji Parking Dashboard
+# 자리난지 관리자 웹
 
-A Flutter Web application for monitoring parking congestion in Han River parks.
+한강공원 주차장 운영 현황과 앱 이용 기록을 확인하는 Flutter Web 관리자 화면입니다.
+사용자 앱(`nanji_app`)과 같은 FastAPI 서버의 집계 결과를 사용합니다.
 
-## Features
+## 화면
 
-- Overall parking status table
-- Park selection dropdown
-- Time-based prediction graphs
-- Date/time filters
-- Congestion color map/cards
+| 화면 | 확인할 수 있는 것 |
+| --- | --- |
+| 대시보드 | 난지 주차장 현재 빈자리, 오늘의 시간대별·기능별 이용 |
+| 사용자 행동 | 기능별 도달 사용자, 요일별 이용, 재방문, 알림 |
+| 주차장 분석 | 혼잡하거나 정보가 끊긴 주차장, 주차장 검색, 관심도 |
+| 예측 분석 | 시간대·요일별 예측 결과, 모델 신뢰도, 예측 활용 |
+| 활동 기록 | 최근 활동 검색·필터, 엑셀에 붙여 넣는 표 복사 |
 
-## Getting Started
-
-1. Ensure Flutter is installed.
-2. Run `flutter pub get` to install dependencies.
-3. Run `flutter run -d chrome` to start the web app.
-
-## Admin Backend Entry
-
-- Web 관리자 화면은 `nanji_app/Python/fastapi`의 공통 FastAPI를 사용합니다.
-- `nanji_web/backend_admin` 폴더는 웹 팀원이 백엔드 진입점을 바로 찾을 수 있게 만든 얇은 구조입니다.
-- 로컬 실행:
+## 실행
 
 ```bash
-cd /Users/electrozone/Documents/GitHub/nanji_web/backend_admin
-./run_local_admin_backend.sh
+flutter pub get
+flutter run -d chrome --dart-define=API_BASE_URL=http://127.0.0.1:8000
 ```
 
-## Architecture
+서버 없이 볼 때는 로그인 화면에서 **예시 데이터로 둘러보기**를 누릅니다.
+예시 데이터는 가상의 이용 기록을 실제 백엔드 집계 함수에 넣어 만들었고, 화면에 항상 예시라고 표시합니다.
 
-This app uses MVVM architecture with Provider for state management.
+```bash
+python3 tool/build_demo_data.py ../nanji_app/Python/fastapi   # 예시 데이터 다시 만들기
+flutter analyze && flutter test                                # 검사
+```
 
-- Models: Data structures
-- Views: UI components
-- ViewModels: Business logic
+## 구조
+
+- `lib/Service` 서버 요청과 응답 변환
+- `lib/VM` 로그인, 자동 새로고침, 화면 공통 불러오기 상태
+- `lib/View` 화면과 공통 차트
+- `backend_admin` 로컬 백엔드 실행 도우미
+
+## 알아둘 점
+
+- 화면의 숫자와 그래프는 모두 서버 응답 값입니다. 화면에서 임의로 만들지 않습니다.
+- '모델 신뢰도'는 모델이 매긴 점수이며, 실제 결과와 비교한 정확도가 아닙니다.
+- 배포 전 확인: 관리자 집계 API(`/api/v1/admin/*/overview`)에는 아직 서버 쪽 로그인 검사가 없습니다. 외부에 공개하기 전에 추가해야 합니다.

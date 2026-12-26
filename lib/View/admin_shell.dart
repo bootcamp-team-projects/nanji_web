@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../Model/admin_models.dart';
+
 import '../VM/admin_auth_viewmodel.dart';
 import '../VM/admin_shell_viewmodel.dart';
 import 'pages/activity_log_page.dart';
@@ -8,366 +8,166 @@ import 'pages/admin_dashboard_page.dart';
 import 'pages/parking_analysis_page.dart';
 import 'pages/prediction_analysis_page.dart';
 import 'pages/user_behavior_page.dart';
+import 'theme.dart';
+import 'widgets/panels.dart';
 
 class AdminShell extends StatelessWidget {
   const AdminShell({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return ChangeNotifierProvider(
-      create: (_) => AdminShellViewModel(),
-      child: const _AdminShellView(),
-    );
-  }
+  Widget build(BuildContext context) =>
+      ChangeNotifierProvider(create: (_) => AdminShellViewModel(), child: const _ShellView());
 }
 
-class _AdminShellView extends StatelessWidget {
-  const _AdminShellView();
+class _ShellView extends StatelessWidget {
+  const _ShellView();
 
   @override
   Widget build(BuildContext context) {
     final vm = context.watch<AdminShellViewModel>();
-
+    final auth = context.watch<AdminAuthViewModel>();
+    final width = MediaQuery.sizeOf(context).width;
+    final wide = width >= 1000;
+    final side = width < 700 ? 16.0 : 28.0;
+    final item = adminNavItems[vm.selectedIndex];
+    final page = switch (vm.selectedIndex) {
+      0 => AdminDashboardPage(api: auth.api),
+      1 => UserBehaviorPage(api: auth.api),
+      2 => ParkingAnalysisPage(api: auth.api),
+      3 => PredictionAnalysisPage(api: auth.api),
+      _ => ActivityLogPage(api: auth.api),
+    };
+    final content = SafeArea(
+      child: Column(children: [
+        Padding(
+          padding: EdgeInsets.fromLTRB(side, 20, side, 14),
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 1240),
+              child: Row(children: [
+                Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text(item.label, style: Theme.of(context).textTheme.headlineSmall),
+                    Text(
+                        [
+                          item.subtitle,
+                          if (vm.lastLoadedAt != null && !auth.isDemo)
+                            '${clock(vm.lastLoadedAt!)} 조회'
+                        ].join(' · '),
+                        style: Theme.of(context).textTheme.bodySmall),
+                  ]),
+                ),
+                if (!auth.isDemo) ...[
+                  if (width >= 700) const Text('1분마다 새로고침'),
+                  Semantics(
+                      label: '1분마다 자동 새로고침',
+                      child:
+                          Switch(value: vm.autoRefresh, onChanged: (_) => vm.toggleAutoRefresh())),
+                  IconButton(
+                      tooltip: '지금 새로고침',
+                      onPressed: vm.refreshNow,
+                      icon: const Icon(Icons.refresh)),
+                ],
+                if (!wide)
+                  IconButton(
+                      tooltip: auth.isDemo ? '예시 화면 나가기' : '로그아웃',
+                      onPressed: auth.signOut,
+                      icon: const Icon(Icons.logout_rounded)),
+              ]),
+            ),
+          ),
+        ),
+        if (auth.isDemo)
+          Padding(
+            padding: EdgeInsets.fromLTRB(side, 0, side, 14),
+            child: const Center(
+              child: SizedBox(
+                  width: 1240, child: Notice('예시 데이터예요. 가상의 이용 기록으로 만들었으며 실제 운영 수치가 아닙니다.')),
+            ),
+          ),
+        Expanded(child: KeyedSubtree(key: ValueKey(vm.selectedIndex), child: page)),
+      ]),
+    );
+    if (wide) {
+      return Scaffold(
+          body: Row(children: [_Sidebar(vm: vm, auth: auth), Expanded(child: content)]));
+    }
     return Scaffold(
-      body: Column(
-        children: [
-          _Header(
-            title: vm.selectedItem.title,
-            subtitle: vm.selectedItem.subtitle,
-            autoRefresh: vm.autoRefresh,
-            onToggleRefresh: vm.toggleAutoRefresh,
-            onSignOut: () => context.read<AdminAuthViewModel>().signOut(),
-            adminId: context.watch<AdminAuthViewModel>().currentAdminId,
-          ),
-          _TopNavBar(
-            items: vm.navItems,
-            selectedIndex: vm.selectedIndex,
-            onTap: vm.selectTab,
-          ),
-          Expanded(
-            child: _SelectedPage(index: vm.selectedIndex),
-          ),
+      body: content,
+      bottomNavigationBar: NavigationBar(
+        backgroundColor: Colors.white,
+        selectedIndex: vm.selectedIndex,
+        onDestinationSelected: vm.selectTab,
+        destinations: [
+          for (final n in adminNavItems) NavigationDestination(icon: Icon(n.icon), label: n.label)
         ],
       ),
     );
   }
 }
 
-class _SelectedPage extends StatelessWidget {
-  const _SelectedPage({required this.index});
+class _Sidebar extends StatelessWidget {
+  const _Sidebar({required this.vm, required this.auth});
 
-  final int index;
-
-  @override
-  Widget build(BuildContext context) {
-    switch (index) {
-      case 0:
-        return const AdminDashboardPage();
-      case 1:
-        return const UserBehaviorPage();
-      case 2:
-        return const ParkingAnalysisPage();
-      case 3:
-        return const PredictionAnalysisPage();
-      case 4:
-        return const ActivityLogPage();
-      default:
-        return const AdminDashboardPage();
-    }
-  }
-}
-
-class _Header extends StatelessWidget {
-  const _Header({
-    required this.title,
-    required this.subtitle,
-    required this.autoRefresh,
-    required this.onToggleRefresh,
-    required this.onSignOut,
-    required this.adminId,
-  });
-
-  final String title;
-  final String subtitle;
-  final bool autoRefresh;
-  final VoidCallback onToggleRefresh;
-  final VoidCallback onSignOut;
-  final String? adminId;
+  final AdminShellViewModel vm;
+  final AdminAuthViewModel auth;
 
   @override
-  Widget build(BuildContext context) {
-    final width = MediaQuery.sizeOf(context).width;
-    final isCompact = width < 820;
-
-    return Container(
-      color: const Color(0xFFB5E0F5),
-      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
-      child: SafeArea(
-        bottom: false,
-        child: isCompact
-            ? Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Container(
-                        padding: const EdgeInsets.all(12),
-                        decoration: BoxDecoration(
-                          color: Colors.white.withValues(alpha: 0.35),
-                          borderRadius: BorderRadius.circular(16),
-                        ),
-                        child: const Icon(Icons.settings_rounded, size: 28),
-                      ),
-                      const SizedBox(width: 16),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              title,
-                              style: const TextStyle(
-                                fontSize: 24,
-                                fontWeight: FontWeight.w800,
-                                color: Color(0xFF111827),
-                              ),
-                            ),
-                            const SizedBox(height: 4),
-                            Text(
-                              subtitle,
-                              style: const TextStyle(
-                                fontSize: 14,
-                                color: Color(0xFF374151),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 16),
-                  FilledButton.icon(
-                    onPressed: onToggleRefresh,
-                    style: FilledButton.styleFrom(
-                      backgroundColor: Colors.white.withValues(
-                        alpha: autoRefresh ? 0.72 : 0.42,
-                      ),
-                      foregroundColor: const Color(0xFF111827),
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 18,
-                        vertical: 16,
-                      ),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(14),
-                      ),
-                      elevation: 0,
-                    ),
-                    icon: Icon(
-                      autoRefresh
-                          ? Icons.refresh_rounded
-                          : Icons.refresh_outlined,
-                    ),
-                    label: Text(
-                      autoRefresh ? '자동 새로고침 켜짐' : '자동 새로고침 꺼짐',
-                    ),
-                  ),
-                ],
-              )
-            : Row(
-                children: [
-                  Container(
-                    padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: 0.35),
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                    child: const Icon(Icons.settings_rounded, size: 28),
-                  ),
-                  const SizedBox(width: 16),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          title,
-                          style: const TextStyle(
-                            fontSize: 26,
-                            fontWeight: FontWeight.w800,
-                            color: Color(0xFF111827),
-                          ),
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          subtitle,
-                          style: const TextStyle(
-                            fontSize: 14,
-                            color: Color(0xFF374151),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  Row(
-                    children: [
-                      if (adminId != null) ...[
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-                          decoration: BoxDecoration(
-                            color: Colors.white.withValues(alpha: 0.52),
-                            borderRadius: BorderRadius.circular(14),
-                          ),
-                          child: Text(
-                            '관리자: $adminId',
-                            style: const TextStyle(
-                              fontSize: 13,
-                              fontWeight: FontWeight.w700,
-                              color: Color(0xFF111827),
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: 12),
-                      ],
-                      FilledButton.icon(
-                        onPressed: onToggleRefresh,
-                        style: FilledButton.styleFrom(
-                          backgroundColor: Colors.white.withValues(
-                            alpha: autoRefresh ? 0.72 : 0.42,
-                          ),
-                          foregroundColor: const Color(0xFF111827),
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 18,
-                            vertical: 16,
-                          ),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14),
-                          ),
-                          elevation: 0,
-                        ),
-                        icon: Icon(
-                          autoRefresh
-                              ? Icons.refresh_rounded
-                              : Icons.refresh_outlined,
-                        ),
-                        label: Text(
-                          autoRefresh ? '자동 새로고침 켜짐' : '자동 새로고침 꺼짐',
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      FilledButton.icon(
-                        onPressed: onSignOut,
-                        style: FilledButton.styleFrom(
-                          backgroundColor: Colors.white.withValues(alpha: 0.52),
-                          foregroundColor: const Color(0xFF111827),
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 18,
-                            vertical: 16,
-                          ),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14),
-                          ),
-                          elevation: 0,
-                        ),
-                        icon: const Icon(Icons.logout_rounded),
-                        label: const Text('로그아웃'),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-      ),
-    );
-  }
-}
-
-class _TopNavBar extends StatelessWidget {
-  const _TopNavBar({
-    required this.items,
-    required this.selectedIndex,
-    required this.onTap,
-  });
-
-  final List<AdminNavItem> items;
-  final int selectedIndex;
-  final ValueChanged<int> onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      color: Colors.white,
-      padding: const EdgeInsets.fromLTRB(20, 16, 20, 18),
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 1440),
-          child: Wrap(
-            spacing: 12,
-            runSpacing: 12,
-            children: [
-              for (var i = 0; i < items.length; i++)
-                _NavTab(
-                  item: items[i],
-                  isActive: i == selectedIndex,
-                  onTap: () => onTap(i),
-                ),
-            ],
+  Widget build(BuildContext context) => Container(
+        width: 216,
+        decoration: const BoxDecoration(
+            color: Colors.white, border: Border(right: BorderSide(color: line))),
+        padding: const EdgeInsets.fromLTRB(12, 24, 12, 16),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          const Padding(
+            padding: EdgeInsets.fromLTRB(10, 0, 10, 24),
+            child: Row(children: [
+              Icon(Icons.local_parking_rounded, color: brand),
+              SizedBox(width: 6),
+              Text('자리난지',
+                  style: TextStyle(
+                      fontSize: 19, fontWeight: FontWeight.w800, letterSpacing: -.4, color: ink)),
+              SizedBox(width: 6),
+              Text('관리자', style: TextStyle(fontSize: 13, color: muted)),
+            ]),
           ),
-        ),
-      ),
-    );
-  }
-}
-
-class _NavTab extends StatelessWidget {
-  const _NavTab({
-    required this.item,
-    required this.isActive,
-    required this.onTap,
-  });
-
-  final AdminNavItem item;
-  final bool isActive;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        borderRadius: BorderRadius.circular(16),
-        onTap: onTap,
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
-          decoration: BoxDecoration(
-            color: isActive ? const Color(0xFFEAF7FC) : const Color(0xFFF9FAFB),
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(
-              color:
-                  isActive ? const Color(0xFFB5E0F5) : const Color(0xFFE5E7EB),
+          for (var i = 0; i < adminNavItems.length; i++)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 4),
+              child: Material(
+                color: i == vm.selectedIndex ? const Color(0xffe4f1fb) : Colors.transparent,
+                borderRadius: BorderRadius.circular(10),
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(10),
+                  onTap: () => vm.selectTab(i),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 13),
+                    child: Row(children: [
+                      Icon(adminNavItems[i].icon,
+                          size: 20, color: i == vm.selectedIndex ? brand : muted),
+                      const SizedBox(width: 11),
+                      Text(adminNavItems[i].label,
+                          style: TextStyle(
+                              fontSize: 15,
+                              color: i == vm.selectedIndex ? ink : muted,
+                              fontWeight:
+                                  i == vm.selectedIndex ? FontWeight.w800 : FontWeight.w400)),
+                    ]),
+                  ),
+                ),
+              ),
             ),
+          const Spacer(),
+          if (auth.adminName != null)
+            Padding(
+                padding: const EdgeInsets.fromLTRB(12, 0, 12, 6),
+                child: Text(auth.adminName!, style: Theme.of(context).textTheme.bodySmall)),
+          TextButton.icon(
+            style: TextButton.styleFrom(alignment: Alignment.centerLeft, foregroundColor: muted),
+            onPressed: auth.signOut,
+            icon: const Icon(Icons.logout_rounded, size: 18),
+            label: Text(auth.isDemo ? '예시 화면 나가기' : '로그아웃'),
           ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(item.icon,
-                  size: 18,
-                  color: isActive
-                      ? const Color(0xFF111827)
-                      : const Color(0xFF6B7280)),
-              const SizedBox(width: 8),
-              Text(
-                item.label,
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: isActive ? FontWeight.w700 : FontWeight.w500,
-                  color: isActive
-                      ? const Color(0xFF111827)
-                      : const Color(0xFF6B7280),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
+        ]),
+      );
 }

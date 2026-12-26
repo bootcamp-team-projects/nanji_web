@@ -1,0 +1,265 @@
+{
+ "generated_at": "2026-12-26 15:20:00",
+ "total_count": 3390,
+ "counts": [
+  {
+   "key": "login",
+   "label": "로그인",
+   "count": 8
+  },
+  {
+   "key": "congestion_view",
+   "label": "혼잡도 조회",
+   "count": 9
+  },
+  {
+   "key": "prediction_view",
+   "label": "예측 조회",
+   "count": 7
+  },
+  {
+   "key": "map_view",
+   "label": "지도 보기",
+   "count": 3
+  },
+  {
+   "key": "favorite_add",
+   "label": "즐겨찾기 추가",
+   "count": 0
+  },
+  {
+   "key": "notification_set",
+   "label": "알림 설정",
+   "count": 1
+  }
+ ],
+ "activities": [
+  {
+   "time": "2026-12-26 15:09:00",
+   "action": "혼잡도 조회",
+   "user": "예시 사용자 003",
+   "detail": "잠실 한강공원 / 실시간 현황",
+   "type": "congestion_view"
+  },
+  {
+   "time": "2026-12-26 15:08:00",
+   "action": "로그인",
+   "user": "예시 사용자 003",
+   "detail": "-",
+   "type": "login"
+  },
+  {
+   "time": "2026-12-26 14:47:00",
+   "action": "출발 타이밍",
+   "user": "예시 사용자 005",
+   "detail": "여의도 한강공원 / 출발 계획",
+   "type": "departure_timing_view"
+  },
+  {
+   "time": "2026-12-26 14:45:00",
+   "action": "예측 조회",
+   "user": "예시 사용자 030",
+   "detail": "뚝섬 한강공원 / 시간대별 예측",
+   "type": "prediction_view"
+  },
+  {
+   "time": "2026-12-26 14:45:00",
+   "action": "지도 보기",
+   "user": "예시 사용자 042",
+   "detail": "잠실 한강공원 / 지도",
+   "type": "map_view"
+  },
+  {
+   "time": "2026-12-26 14:45:00",
+   "action": "로그인",
+   "user": "예시 사용자 005",
+   "detail": "-",
+   "type": "login"
+  },
+  {
+   "time": "2026-12-26 14:44:00",
+   "action": "혼잡도 조회",
+   "user": "예시 사용자 030",
+   "detail": "뚝섬 한강공원 / 실시간 현황",
+   "type": "congestion_view"
+  },
+  {
+   "time": "2026-12-26 14:44:00",
+   "action": "출발 타이밍",
+   "user": "예시 사용자 042",
+   "detail": "잠실 한강공원 / 출발 계획",
+   "type": "departure_timing_view"
+  },
+  {
+   "time": "2026-12-26 14:41:00",
+   "action": "로그인",
+   "user": "예시 사용자 030",
+   "detail": "-",
+   "type": "login"
+  },
+  {
+   "time": "2026-12-26 14:41:00",
+   "action": "예측 조회",
+   "user": "예시 사용자 042",
+   "detail": "잠실 한강공원 / 시간대별 예측",
+   "type": "prediction_view"
+  },
+  {
+   "time": "2026-12-26 14:40:00",
+   "action": "지도 보기",
+   "user": "예시 사용자 016",
+   "detail": "망원 한강공원 / 지도",
+   "type": "map_view"
+  },
+  {
+   "time": "2026-12-26 14:39:00",
+   "action": "혼잡도 조회",
+   "user": "예시 사용자 042",
+   "detail": "잠실 한강공원 / 실시간 현황",
+   "type": "congestion_view"
+  },
+  {
+   "time": "2026-12-26 14:39:00",
+   "action": "혼잡도 조회",
+   "user": "예시 사용자 016",
+   "detail": "망원 한강공원 / 실시간 현황",
+   "type": "congestion_view"
+  },
+  {
+   "time": "2026-12-26 14:37:00",
+   "action": "로그인",
+   "user": "예시 사용자 016",
+   "detail": "-",
+   "type": "login"
+  },
+  {
+   "time": "2026-12-26 14:36:00",
+   "action": "로그인",
+   "user": "예시 사용자 042",
+   "detail": "-",
+   "type": "login"
+  },
+  {
+   "time": "2026-12-26 14:24:00",
+   "action": "지도 보기",
+   "user": "예시 사용자 054",
+   "detail": "난지 한강공원 / 지도",
+   "type": "map_view"
+  },
+  {
+   "time": "2026-12-26 14:19:00",
+   "action": "알림 설정",
+   "user": "예시 사용자 060",
+   "detail": "난지 한강공원 / 빈자리 알림",
+   "type": "notification_set"
+  },
+  {
+   "time": "2026-12-26 14:18:00",
+   "action": "예측 조회",
+   "user": "예시 사용자 054",
+   "detail": "난지 한강공원 / 시간대별 예측",
+   "type": "prediction_view"
+  },
+  {
+   "time": "2026-12-26 14:13:00",
+   "action": "예측 조회",
+   "user": "예시 사용자 060",
+   "detail": "난지 한강공원 / 시간대별 예측",
+   "type": "prediction_view"
+  },
+  {
+   "time": "2026-12-26 14:12:00",
+   "action": "혼잡도 조회",
+   "user": "예시 사용자 054",
+   "detail": "난지 한강공원 / 실시간 현황",
+   "type": "congestion_view"
+  },
+  {
+   "time": "2026-12-26 14:12:00",
+   "action": "예측 조회",
+   "user": "예시 사용자 140",
+   "detail": "난지 한강공원 / 시간대별 예측",
+   "type": "prediction_view"
+  },
+  {
+   "time": "2026-12-26 14:11:00",
+   "action": "혼잡도 조회",
+   "user": "예시 사용자 140",
+   "detail": "난지 한강공원 / 실시간 현황",
+   "type": "congestion_view"
+  },
+  {
+   "time": "2026-12-26 14:11:00",
+   "action": "혼잡도 조회",
+   "user": "예시 사용자 060",
+   "detail": "난지 한강공원 / 실시간 현황",
+   "type": "congestion_view"
+  },
+  {
+   "time": "2026-12-26 14:10:00",
+   "action": "로그인",
+   "user": "예시 사용자 140",
+   "detail": "-",
+   "type": "login"
+  },
+  {
+   "time": "2026-12-26 14:09:00",
+   "action": "로그인",
+   "user": "예시 사용자 060",
+   "detail": "-",
+   "type": "login"
+  },
+  {
+   "time": "2026-12-26 14:06:00",
+   "action": "로그인",
+   "user": "예시 사용자 054",
+   "detail": "-",
+   "type": "login"
+  },
+  {
+   "time": "2026-12-26 14:00:00",
+   "action": "예측 조회",
+   "user": "예시 사용자 064",
+   "detail": "망원 한강공원 / 시간대별 예측",
+   "type": "prediction_view"
+  },
+  {
+   "time": "2026-12-26 13:59:00",
+   "action": "예측 조회",
+   "user": "예시 사용자 018",
+   "detail": "난지 한강공원 / 시간대별 예측",
+   "type": "prediction_view"
+  },
+  {
+   "time": "2026-12-26 13:54:00",
+   "action": "혼잡도 조회",
+   "user": "예시 사용자 064",
+   "detail": "망원 한강공원 / 실시간 현황",
+   "type": "congestion_view"
+  },
+  {
+   "time": "2026-12-26 13:53:00",
+   "action": "혼잡도 조회",
+   "user": "예시 사용자 018",
+   "detail": "난지 한강공원 / 실시간 현황",
+   "type": "congestion_view"
+  }
+ ],
+ "insights": [
+  {
+   "title": "최근 활동 수",
+   "value": "30건",
+   "detail": "최근 30건 활동 로그 기준"
+  },
+  {
+   "title": "전체 누적 로그",
+   "value": "3,390건",
+   "detail": "user_action_log 전체 기준"
+  },
+  {
+   "title": "마지막 활동",
+   "value": "11분 전",
+   "detail": "가장 최근 사용자 이벤트 기준"
+  }
+ ]
+}
