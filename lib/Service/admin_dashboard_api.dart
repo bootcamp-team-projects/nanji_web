@@ -877,7 +877,9 @@ class AdminDashboardApi {
     } catch (_) {
       body = null;
     }
-    if (response.statusCode >= 200 && response.statusCode < 300 && body is Map<String, dynamic>) return body;
+    if (response.statusCode >= 200 && response.statusCode < 300 && body is Map<String, dynamic>) {
+      return body;
+    }
     final detail = body is Map<String, dynamic> ? body['detail'] : null;
     if (response.statusCode < 500 && detail is String) throw ApiException(detail);
     throw ApiException('서버에서 정보를 가져오지 못했어요. (오류 ${response.statusCode})');
