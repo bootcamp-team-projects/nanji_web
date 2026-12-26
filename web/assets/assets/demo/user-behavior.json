@@ -1,0 +1,190 @@
+{
+ "generated_at": "2026-12-26 15:20:00",
+ "metrics": [
+  {
+   "key": "total_users",
+   "label": "전체 사용자",
+   "value": "157명"
+  },
+  {
+   "key": "active_users_today",
+   "label": "오늘 활성 사용자",
+   "value": "34명"
+  },
+  {
+   "key": "avg_actions",
+   "label": "사용자당 평균 행동",
+   "value": "21.6회"
+  },
+  {
+   "key": "notification_enabled",
+   "label": "알림 사용 사용자",
+   "value": "54명"
+  }
+ ],
+ "funnel_steps": [
+  {
+   "label": "로그인",
+   "count": 157,
+   "rate": 100
+  },
+  {
+   "label": "혼잡도 확인",
+   "count": 156,
+   "rate": 99
+  },
+  {
+   "label": "예측 확인",
+   "count": 139,
+   "rate": 89
+  },
+  {
+   "label": "출발 타이밍",
+   "count": 125,
+   "rate": 80
+  },
+  {
+   "label": "지도/즐겨찾기",
+   "count": 127,
+   "rate": 81
+  }
+ ],
+ "session_durations": [
+  {
+   "label": "0~5분",
+   "count": 278
+  },
+  {
+   "label": "5~15분",
+   "count": 404
+  },
+  {
+   "label": "15분+",
+   "count": 150
+  }
+ ],
+ "return_patterns": [
+  {
+   "label": "신규 사용자",
+   "count": 30,
+   "percentage": 19
+  },
+  {
+   "label": "재방문 사용자",
+   "count": 127,
+   "percentage": 81
+  }
+ ],
+ "weekly_active_users": [
+  {
+   "label": "월",
+   "primary": 74,
+   "secondary": 403
+  },
+  {
+   "label": "화",
+   "primary": 72,
+   "secondary": 411
+  },
+  {
+   "label": "수",
+   "primary": 72,
+   "secondary": 390
+  },
+  {
+   "label": "목",
+   "primary": 72,
+   "secondary": 384
+  },
+  {
+   "label": "금",
+   "primary": 74,
+   "secondary": 418
+  },
+  {
+   "label": "토",
+   "primary": 95,
+   "secondary": 671
+  },
+  {
+   "label": "일",
+   "primary": 99,
+   "secondary": 713
+  }
+ ],
+ "feature_frequency": [
+  {
+   "label": "로그인",
+   "count": 986
+  },
+  {
+   "label": "혼잡도 조회",
+   "count": 924
+  },
+  {
+   "label": "예측 조회",
+   "count": 644
+  },
+  {
+   "label": "출발 타이밍",
+   "count": 350
+  },
+  {
+   "label": "지도 보기",
+   "count": 321
+  },
+  {
+   "label": "즐겨찾기 추가",
+   "count": 91
+  },
+  {
+   "label": "알림 설정",
+   "count": 74
+  }
+ ],
+ "notification_stats": [
+  {
+   "label": "알림 활성화",
+   "count": 54,
+   "percentage": 34,
+   "icon_key": "notifications_active"
+  },
+  {
+   "label": "발송 로그",
+   "count": 164,
+   "percentage": 100,
+   "icon_key": "send"
+  },
+  {
+   "label": "읽음 로그",
+   "count": 101,
+   "percentage": 62,
+   "icon_key": "done_all"
+  }
+ ],
+ "drop_off": [
+  {
+   "label": "혼잡도 확인",
+   "count": 1,
+   "rate": 1
+  },
+  {
+   "label": "예측 확인",
+   "count": 17,
+   "rate": 11
+  },
+  {
+   "label": "출발 타이밍",
+   "count": 14,
+   "rate": 10
+  },
+  {
+   "label": "지도/즐겨찾기",
+   "count": 0,
+   "rate": 0
+  }
+ ],
+ "active_user_insight": "오늘 활성 사용자는 34명입니다.",
+ "session_insight": "세션 시간은 사용자별 하루 행동 구간을 기준으로 계산했습니다.",
+ "return_insight": "재방문 사용자 비율은 81%입니다."
+}
